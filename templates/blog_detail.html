@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }}{% endblock %}
+{% block meta_description %}{{ article.excerpt }}{% endblock %}
+{% block og_title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap wrap--narrow">
+    <nav class="crumbs" aria-label="مسیر صفحه">
+      <a href="{% url 'home' %}">خانه</a><span aria-hidden="true">/</span>
+      <a href="{% url 'blog' %}">مقالات</a><span aria-hidden="true">/</span>
+      <span>{{ article.category }}</span>
+    </nav>
+    <h1>{{ article.title }}</h1>
+    <p class="post-meta post-meta--light">{{ article.date }}، زمان مطالعه: {{ article.read }} دقیقه</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap wrap--narrow">
+    <article class="prose">
+      <p class="prose-lead">{{ article.excerpt }}</p>
+      {% for block in article.body %}
+        {% if block.t == "h" %}<h2>{{ block.x }}</h2>{% else %}<p>{{ block.x }}</p>{% endif %}
+      {% endfor %}
+    </article>
+
+    <aside class="note">
+      <p>درد شما ادامه دارد؟ با ارزیابی تخصصی، علت را پیدا می‌کنیم.</p>
+      <a class="btn btn-dark" href="{% url 'booking' %}">رزرو نوبت</a>
+    </aside>
+
+    {% if related %}
+    <h2 class="related-title">مقالات مرتبط</h2>
+    <div class="post-grid post-grid--two">
+      {% for a in related %}{% include "partials/_article_card.html" %}{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

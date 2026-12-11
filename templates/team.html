@@ -1,0 +1,11 @@
+{% extends "inner.html" %}
+{% block title %}تیم درمان{% endblock %}
+{% block crumb %}تیم درمان{% endblock %}
+{% block page_title %}تیم تخصصی مرکز{% endblock %}
+{% block page_lead %}اطلاعات حرفه‌ای اعضای تیم پس از تأیید مرکز در این صفحه منتشر می‌شود.{% endblock %}
+{% block inner %}
+<section class="section"><div class="wrap">
+  {% if staff %}<div class="staff-grid">{% for p in staff %}{% include "partials/_staff_card.html" %}{% endfor %}</div>
+  {% else %}<div class="empty-state"><p>اطلاعات اعضای تیم درمان هنوز ثبت نشده است.</p></div>{% endif %}
+</div></section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "inner.html" %}
+{% block title %}{{ branch.name }}{% endblock %}
+{% block meta_description %}اطلاعات {{ branch.name }} مرکز تخصصی فیزیوتراپی سلامت ستاره کرمانی.{% endblock %}
+{% block crumb %}<a href="{% url 'branches' %}">شعبه‌ها</a> / {{ branch.name }}{% endblock %}
+{% block page_title %}{{ branch.name }}{% endblock %}
+{% block page_lead %}اطلاعات تماس، آدرس، امکانات و خدمات این شعبه.{% endblock %}
+{% block inner %}
+<section class="section">
+  <div class="wrap branch-detail-grid">
+    <div class="branch-detail-main">
+      <h2>معرفی شعبه</h2>
+      <p>{{ branch.description }}</p>
+      <h2>آدرس و راه‌های ارتباطی</h2>
+      {% if branch.address %}<p>{{ branch.address }}</p>{% else %}<p>آدرس دقیق این شعبه هنوز از مرکز دریافت نشده است.</p>{% endif %}
+      {% if branch.phone %}<p><a href="tel:{{ branch.phone }}" dir="ltr">{{ branch.phone }}</a></p>{% endif %}
+      {% if branch.map_url %}
+      <a class="btn btn-ghost" href="{{ branch.map_url }}" target="_blank" rel="noopener">مشاهده مسیر در نقشه</a>
+      {% else %}
+      <div class="map-slot"><svg class="icon"><use href="#i-pin"/></svg><p>موقعیت دقیق این شعبه پس از دریافت مختصات از مرکز به نقشه متصل می‌شود.</p></div>
+      {% endif %}
+      <h2>ساعت کاری</h2>
+      {% if branch.hours %}
+      <dl class="hours">{% for day, time in branch.hours %}<div><dt>{{ day }}</dt><dd>{{ time }}</dd></div>{% endfor %}</dl>
+      {% else %}<p>ساعت کاری این شعبه هنوز تأیید نشده است.</p>{% endif %}
+    </div>
+    <aside class="branch-detail-side">
+      <h2>خدمات این شعبه</h2>
+      {% if branch.services %}<ul>{% for service in branch.services %}<li>{{ service }}</li>{% endfor %}</ul>
+      {% else %}<p>فهرست خدمات این شعبه در حال تکمیل است.</p>{% endif %}
+      <h2>تجهیزات و امکانات</h2>
+      {% if branch.equipment %}<ul>{% for item in branch.equipment %}<li>{{ item }}</li>{% endfor %}</ul>
+      {% else %}<p>اطلاعات تجهیزات پس از دریافت از مرکز اضافه می‌شود.</p>{% endif %}
+      <a class="btn btn-dark" href="{% url 'booking' %}?branch={{ branch.id }}">درخواست نوبت این شعبه</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}

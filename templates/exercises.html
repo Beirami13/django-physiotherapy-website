@@ -1,0 +1,22 @@
+{% extends "inner.html" %}
+{% block title %}آموزش تمرین‌های ورزشی{% endblock %}
+{% block meta_description %}دسته‌بندی آموزش‌های تمرینی مرکز فیزیوتراپی سلامت ستاره کرمانی.{% endblock %}
+{% block crumb %}تمرین‌ها{% endblock %}
+{% block page_title %}کتابخانه تمرین‌های ورزشی{% endblock %}
+{% block page_lead %}تمرین‌ها بر اساس ناحیه بدن دسته‌بندی می‌شوند. محتوای آموزشی پیش از انتشار باید توسط متخصص مرکز تأیید شود.{% endblock %}
+{% block inner %}
+<section class="section">
+  <div class="wrap">
+    <div class="exercise-grid exercise-grid--large">
+      {% for category in categories %}
+      <article class="exercise-category" id="{{ category.slug }}">
+        <span class="exercise-icon"><svg class="icon"><use href="#i-{{ category.icon }}"/></svg></span>
+        <h2>{{ category.title }}</h2>
+        <p>{{ category.description }}</p>
+        <span class="category-empty">ویدیوها و تمرین‌های این دسته پس از بارگذاری محتوای تأییدشده نمایش داده می‌شوند.</span>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

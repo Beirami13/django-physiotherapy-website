@@ -1,0 +1,50 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}فیزیوتراپی تخصصی{% endblock %} | {{ SITE.name }}</title>
+  <meta name="description" content="{% block meta_description %}{{ SITE.name }}؛ {{ SITE.tagline }}. رزرو آنلاین نوبت در دو شعبه.{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ SITE.name }}{% endblock %}">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="{{ SITE.tagline }}">
+  {% block canonical %}{% endblock %}
+  <meta name="theme-color" content="#142B4A">
+  <meta name="application-name" content="سلامت | فیزیوتراپی">
+  <link rel="icon" type="image/png" sizes="256x256" href="{% static 'img/favicon.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+  <link rel="shortcut icon" href="{% static 'img/favicon.png' %}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/brand/salamat-cover.webp' %}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "{{ SITE.name|escapejs }}",
+    "alternateName": "سلامت",
+    "url": "{{ request.scheme }}://{{ request.get_host }}{% url 'home' %}",
+    "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'img/brand/salamat-logo.png' %}",
+    "sameAs": ["{{ SITE.instagram }}"]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  {% include "partials/_sprite.html" %}
+  <a class="skip-link" href="#main">پرش به محتوای صفحه</a>
+
+  {% include "partials/_header.html" %}
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/_footer.html" %}
+
+  <script src="{% static 'js/main.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

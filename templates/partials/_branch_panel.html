@@ -1,0 +1,28 @@
+<article class="branch">
+  <header class="branch-head">
+    <p class="branch-area">کرج · {{ b.area }}</p>
+    <h3>{{ b.name }}</h3>
+  </header>
+  <p class="branch-description">{{ b.description }}</p>
+  <ul class="branch-info">
+    {% if b.address %}
+    <li><svg class="icon"><use href="#i-pin"/></svg><span>{{ b.address }}</span></li>
+    {% else %}
+    <li><svg class="icon"><use href="#i-pin"/></svg><span>آدرس دقیق در حال تکمیل است.</span></li>
+    {% endif %}
+    {% if b.phone %}
+    <li><svg class="icon"><use href="#i-phone"/></svg><a href="tel:{{ b.phone }}" dir="ltr">{{ b.phone }}</a></li>
+    {% endif %}
+  </ul>
+  {% if b.hours %}
+  <dl class="hours">
+    {% for day, time in b.hours %}
+    <div><dt>{{ day }}</dt><dd>{{ time }}</dd></div>
+    {% endfor %}
+  </dl>
+  {% endif %}
+  <div class="branch-actions">
+    <a class="btn btn-dark" href="{% url 'branch_detail' b.slug %}">مشاهده جزئیات شعبه</a>
+    <a class="link-strong" href="{% url 'booking' %}?branch={{ b.id }}">درخواست نوبت</a>
+  </div>
+</article>

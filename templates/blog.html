@@ -1,0 +1,16 @@
+{% extends "inner.html" %}
+{% block title %}وبلاگ و مقالات{% endblock %}
+{% block crumb %}وبلاگ{% endblock %}
+{% block page_title %}مقالات و آموزش‌ها{% endblock %}
+{% block page_lead %}مطالب آموزشی مرکز پس از تهیه و تأیید متخصصان در این بخش منتشر می‌شوند.{% endblock %}
+{% block inner %}
+<section class="section">
+  <div class="wrap">
+    {% if articles %}
+    <div class="post-grid">{% for a in articles %}{% include "partials/_article_card.html" %}{% endfor %}</div>
+    {% else %}
+    <div class="empty-state"><p>هنوز مقاله‌ای منتشر نشده است.</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

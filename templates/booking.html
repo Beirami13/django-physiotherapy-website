@@ -1,0 +1,22 @@
+{% extends "inner.html" %}
+{% block title %}درخواست نوبت{% endblock %}
+{% block crumb %}نوبت‌دهی{% endblock %}
+{% block page_title %}درخواست نوبت{% endblock %}
+{% block page_lead %}درخواست نوبت پس از بررسی مسئول مرکز تأیید می‌شود و ثبت فرم به معنی قطعی‌شدن نوبت نیست.{% endblock %}
+{% block inner %}
+<section class="section">
+  <div class="wrap wrap--narrow">
+    <div class="booking-notice">
+      <span class="notice-icon"><svg class="icon"><use href="#i-calendar"/></svg></span>
+      <h2>سامانه نوبت‌دهی در حال آماده‌سازی است</h2>
+      <p>برای جلوگیری از نمایش ساعت‌های غیرواقعی، انتخاب زمان تا زمان دریافت برنامه کاری تأییدشده شعبه‌ها فعال نشده است.</p>
+      <p>برای هماهنگی نوبت می‌توانید از شماره‌های تماس اعلام‌شده در صفحه اینستاگرام مرکز استفاده کنید.</p>
+      <div class="phone-actions">
+        {% for phone in SITE.phones %}
+        <a class="btn btn-dark" href="tel:{{ phone }}" dir="ltr">{{ phone }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "dashboard/base.html" %}
+{% block title %}داشبورد{% endblock %}
+{% block dashboard_content %}
+<header class="dashboard-topbar">
+  <div><p class="dashboard-kicker">پنل مدیریت</p><h1>نمای کلی مرکز</h1><p>خلاصه‌ای از وضعیت سایت و درخواست‌های مراجعه‌کنندگان</p></div>
+  <span class="dashboard-user">حساب مدیر</span>
+</header>
+<div class="dashboard-notice">این صفحه اسکلت اولیه رابط مدیریت است. اتصال آن به اطلاعات واقعی و محدودسازی دسترسی‌ها در مرحله پیاده‌سازی احراز هویت انجام می‌شود.</div>
+<section class="dashboard-stats">
+  <article><span>درخواست‌های جدید</span><strong>—</strong><small>پس از اتصال نوبت‌دهی</small></article>
+  <article><span>نوبت‌های امروز</span><strong>—</strong><small>پس از اتصال تقویم</small></article>
+  <article><span>نظرات در انتظار بررسی</span><strong>—</strong><small>پس از فعال‌شدن نظرات</small></article>
+  <article><span>پیام‌های خوانده‌نشده</span><strong>—</strong><small>پس از فعال‌شدن فرم تماس</small></article>
+</section>
+<section class="dashboard-panel">
+  <div class="dashboard-panel-head"><h2>دسترسی سریع</h2><span>بخش‌های مدیریتی</span></div>
+  <div class="dashboard-shortcuts">
+    <a href="#"><strong>مدیریت نوبت‌ها</strong><span>بررسی، تأیید و تغییر درخواست‌ها</span></a>
+    <a href="#"><strong>مدیریت شعبه‌ها</strong><span>آدرس، ساعت کاری، تجهیزات و تصاویر</span></a>
+    <a href="#"><strong>خدمات و تیم درمان</strong><span>اطلاعات خدمات و فیزیوتراپیست‌ها</span></a>
+    <a href="#"><strong>تمرین‌ها و ویدیوها</strong><span>دسته‌بندی و انتشار محتوای آموزشی</span></a>
+    <a href="#"><strong>وبلاگ</strong><span>نوشتن و انتشار مقاله</span></a>
+    <a href="#"><strong>نظرات و پیام‌ها</strong><span>بررسی محتوای ارسالی کاربران</span></a>
+  </div>
+</section>
+{% endblock %}

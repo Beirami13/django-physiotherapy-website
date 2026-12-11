@@ -1,0 +1,27 @@
+{% extends "inner.html" %}
+{% block title %}تماس با مرکز{% endblock %}
+{% block crumb %}تماس با ما{% endblock %}
+{% block page_title %}ارتباط با مرکز سلامت{% endblock %}
+{% block page_lead %}برای دریافت اطلاعات و هماهنگی مراجعه، از راه‌های ارتباطی زیر استفاده کنید.{% endblock %}
+{% block inner %}
+<section class="section">
+  <div class="wrap contact-grid">
+    <div class="contact-side">
+      <h2>شماره‌های تماس اعلام‌شده</h2>
+      <ul class="contact-list">
+        {% for phone in SITE.phones %}
+        <li><svg class="icon"><use href="#i-phone"/></svg><a href="tel:{{ phone }}" dir="ltr">{{ phone }}</a></li>
+        {% endfor %}
+        <li><svg class="icon"><use href="#i-pin"/></svg><span>محدوده‌های معرفی‌شده: عظیمیه و گوهردشت</span></li>
+        <li><svg class="icon"><use href="#i-mail"/></svg><a href="{{ SITE.instagram }}" target="_blank" rel="noopener">صفحه اینستاگرام مرکز</a></li>
+      </ul>
+      <p class="contact-note">شماره‌ها فعلاً به‌عنوان شماره‌های عمومی درج‌شده در اینستاگرام نمایش داده می‌شوند؛ شماره اختصاصی هر شعبه باید جداگانه تأیید شود.</p>
+    </div>
+    <aside class="contact-side">
+      <h2>موقعیت شعبه‌ها</h2>
+      <p>آدرس کامل و مختصات دقیق هر شعبه هنوز دریافت نشده است. پس از تأیید اطلاعات، نقشه جداگانه هر شعبه در این قسمت قرار می‌گیرد.</p>
+      <a class="btn btn-ghost" href="{% url 'branches' %}">مشاهده شعبه‌ها</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}

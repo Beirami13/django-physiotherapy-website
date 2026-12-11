@@ -1,0 +1,20 @@
+{% extends "inner.html" %}
+{% block title %}نظرات مراجعه‌کنندگان{% endblock %}
+{% block crumb %}نظرات{% endblock %}
+{% block page_title %}تجربه مراجعه‌کنندگان{% endblock %}
+{% block page_lead %}نظرات ثبت‌شده پس از بررسی مدیریت در این صفحه نمایش داده می‌شوند.{% endblock %}
+{% block inner %}
+<section class="section">
+  <div class="wrap">
+    {% if reviews %}
+    <div class="quote-grid">
+      {% for r in reviews %}
+      <figure class="quote"><blockquote>{{ r.text }}</blockquote><figcaption>{{ r.name }}{% if r.branch %} · {{ r.branch }}{% endif %}</figcaption></figure>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state"><p>هنوز نظری برای نمایش منتشر نشده است.</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

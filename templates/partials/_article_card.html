@@ -1,0 +1,11 @@
+<article class="post-card">
+  <a class="post-cover tone-{{ a.tone }}" href="{% url 'blog_detail' a.slug %}" aria-hidden="true" tabindex="-1">
+    <svg class="icon"><use href="#i-spine"/></svg>
+  </a>
+  <div class="post-body">
+    <p class="post-meta">{{ a.category }}، {{ a.date }}</p>
+    <h3><a href="{% url 'blog_detail' a.slug %}">{{ a.title }}</a></h3>
+    <p>{{ a.excerpt }}</p>
+    <p class="post-read">زمان مطالعه: {{ a.read }} دقیقه</p>
+  </div>
+</article>
