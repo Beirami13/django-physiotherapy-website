@@ -1,0 +1,105 @@
+
+{% extends 'dashboard/base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="dash-head">
+    <div>
+        <h1>
+            {% if instance %}
+                ویرایش {{ title }}
+            {% else %}
+                افزودن {{ title }}
+            {% endif %}
+        </h1>
+        <p>اطلاعات موردنظر را وارد کنید و سپس ذخیره را بزنید.</p>
+    </div>
+
+    <a class="btn btn-ghost"
+       href="{% url 'dashboard_cms_list' kind %}">
+        بازگشت
+    </a>
+</div>
+
+<section class="panel">
+    <form method="post"
+          enctype="multipart/form-data"
+          class="manager-form">
+
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="field-error">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+            <div class="cms-field">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small>{{ field.help_text }}</small>
+                {% endif %}
+
+                {% if field.errors %}
+                    <small class="field-error">
+                        {{ field.errors|join:", " }}
+                    </small>
+                {% endif %}
+
+                {% if field.name == 'image' and field.value %}
+                    <div class="current-file">
+                        <small>تصویر فعلی:</small>
+                        <img src="{{ field.value.url }}"
+                             alt="{{ field.label }}"
+                             style="max-width: 180px; display: block; margin-top: 8px;">
+                    </div>
+                {% endif %}
+
+                {% if field.name == 'video_thumbnail' and field.value %}
+                    <div class="current-file">
+                        <small>کاور فعلی ویدئو:</small>
+                        <img src="{{ field.value.url }}"
+                             alt="کاور ویدئو"
+                             style="max-width: 180px; display: block; margin-top: 8px;">
+                    </div>
+                {% endif %}
+
+                {% if field.name == 'video_file' and field.value %}
+                    <div class="current-file">
+                        <small>ویدئوی فعلی:</small>
+                        <p>{{ field.value.name }}</p>
+                        <video controls preload="metadata"
+                               style="width: 100%; max-width: 420px;">
+                            <source src="{{ field.value.url }}">
+                            مرورگر شما از پخش ویدئو پشتیبانی نمی‌کند.
+                        </video>
+                    </div>
+                {% endif %}
+
+            </div>
+        {% endfor %}
+
+        <div class="dash-actions">
+            <button class="btn btn-primary" type="submit">
+                ذخیره
+            </button>
+
+            <a class="btn btn-ghost"
+               href="{% url 'dashboard_cms_list' kind %}">
+                انصراف
+            </a>
+        </div>
+
+    </form>
+</section>
+
+{% endblock %}

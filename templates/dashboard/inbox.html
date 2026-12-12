@@ -1,0 +1,5 @@
+{% extends 'dashboard/base.html' %}{% load jalali_tags %}{% block title %}صندوق اعلان{% endblock %}{% block dashboard_content %}
+<div class="dash-head"><div><h1>صندوق اعلان</h1><p>درخواست‌های نوبت، لغوها و پیام‌های سایت</p></div><form method="post">{% csrf_token %}<button class="btn btn-primary" type="submit">همه خوانده شد</button></form></div>
+{% for n in items %}<section class="panel"><div class="panel-head"><h2>{% if n.unread %}● {% endif %}{{ n.title }}</h2><small>{{ n.created_at.date|jalali }} - {{ n.created_at|time:'H:i' }}</small></div><p>{{ n.body|linebreaksbr }}</p>
+{% if n.unread or n.appointment_id %}<form method="post">{% csrf_token %}<input type="hidden" name="pk" value="{{ n.pk }}"><button class="table-link" type="submit">{% if n.appointment_id %}مشاهده نوبت{% else %}خوانده شد{% endif %}</button></form>{% endif %}</section>
+{% empty %}<section class="panel"><div class="empty-dash">اعلانی وجود ندارد.</div></section>{% endfor %}{% endblock %}

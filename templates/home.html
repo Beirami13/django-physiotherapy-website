@@ -1,140 +1,151 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}مرکز تخصصی فیزیوتراپی سلامت ستاره کرمانی{% endblock %}
-{% block meta_description %}مرکز تخصصی فیزیوتراپی سلامت ستاره کرمانی؛ درمان درد با علم دقیق، تکنولوژی پیشرفته و لمس انسانی. اطلاعات شعبه‌های عظیمیه و گوهردشت و درخواست نوبت.{% endblock %}
+{% block title %}{{ SITE.tagline }}{% endblock %}
+{% block meta_description %}{{ SITE.name }}؛ {{ SITE.tagline }}. {{ SITE.intro }} شعبه‌های عظیمیه و گوهردشت.{% endblock %}
 {% block body_class %}page-home{% endblock %}
 
 {% block content %}
+{% url 'contact' as contact_url %}
 <section class="hero">
+  <div class="hero-bg" aria-hidden="true"><svg id="spine" viewBox="0 0 400 520" focusable="false"></svg></div>
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="eyebrow"><span class="eyebrow-dot"></span> مرکز تخصصی فیزیوتراپی سلامت ستاره کرمانی</p>
-      <h1>با سلامت،<br><em>دوباره حرکت کن.</em></h1>
-      <p class="hero-lead">
-        درمان درد با علم دقیق، تکنولوژی پیشرفته و لمس انسانی؛ جایی که حرکت و زندگی دوباره برمی‌گردد.
-      </p>
+      <p class="pill"><span class="pill-dot"></span>{{ SITE.name }}</p>
+      <h1>درمان درد با <span class="hl">علم دقیق</span></h1>
+      <p class="hero-lead">{{ SITE.intro }}</p>
       <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="{% url 'booking' %}">درخواست نوبت</a>
-        <a class="btn btn-ghost-light btn-lg" href="{% url 'branches' %}">مشاهده شعبه‌ها</a>
+        <a class="btn btn-light btn-lg" href="{% url 'booking' %}"><svg class="icon"><use href="#i-calendar"/></svg>درخواست نوبت</a>
+        <a class="btn btn-outline-light btn-lg" href="{% url 'branches' %}">مشاهده شعبه‌ها</a>
       </div>
-      <ul class="hero-facts">
-        <li><svg class="icon"><use href="#i-pin"/></svg>عظیمیه و گوهردشت</li>
-        <li><svg class="icon"><use href="#i-heart"/></svg>مراقبت تخصصی و انسانی</li>
-      </ul>
     </div>
-    <div class="hero-art">
-      <div class="hero-photo-frame">
-        <img src="{% static 'img/brand/salamat-cover.webp' %}" alt="تصویر معرفی مرکز تخصصی فیزیوتراپی سلامت" class="hero-photo">
-        <div class="hero-photo-caption"><span class="caption-mark">✦</span><span><strong>سلامت</strong><small>حرکت، تعادل، زندگی</small></span></div>
-      </div>
-      <span class="hero-orbit hero-orbit--one"></span><span class="hero-orbit hero-orbit--two"></span>
+    <div class="hero-visual">
+      <div class="photo-ring"><img src="{% static 'img/brand/salamat-cover.webp' %}" alt="تصویر معرفی مرکز سلامت" width="327" height="324"></div>
+      <div class="float-chip chip-a"><span class="chip-ico"><svg class="icon"><use href="#i-pin"/></svg></span><span><strong>دو شعبه</strong><small>عظیمیه و گوهردشت</small></span></div>
+      <div class="float-chip chip-b"><span class="chip-ico"><svg class="icon"><use href="#i-check"/></svg></span><span><strong>نوبت با تأیید مسئول</strong><small>درخواست آنلاین</small></span></div>
     </div>
   </div>
-</section>
 
-<section class="section">
-  <div class="wrap intro-grid">
-    <div>
-      <p class="eyebrow">درباره مرکز</p>
-      <h2 class="section-title">درمان با نگاه تخصصی و انسانی</h2>
-    </div>
-    <div>
-      <p class="intro-copy">{{ SITE.tagline }}</p>
-      <a class="link-strong" href="{% url 'about' %}">آشنایی بیشتر با مرکز</a>
-    </div>
-  </div>
-</section>
-
-<section class="section section--mist">
   <div class="wrap">
-    <div class="section-head">
-      <h2>شعبه‌های مرکز</h2>
-      <p>برای مشاهده آدرس، امکانات و اطلاعات هر شعبه وارد صفحه اختصاصی آن شوید.</p>
-    </div>
-    <div class="branch-grid">
-      {% for b in BRANCHES %}{% include "partials/_branch_panel.html" %}{% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>خدمات فیزیوتراپی</h2>
-      <p>فهرست خدمات و توضیحات تخصصی پس از دریافت اطلاعات تأییدشده مرکز در این بخش قرار می‌گیرد.</p>
-    </div>
-    {% if services %}
-      <ul class="svc-list">{% for s in services %}{% include "partials/_service_row.html" %}{% endfor %}</ul>
-    {% else %}
-      <div class="empty-state"><p>اطلاعات خدمات مرکز در حال تکمیل است.</p></div>
-    {% endif %}
-    <p class="section-more"><a class="link-strong" href="{% url 'services' %}">مشاهده صفحه خدمات</a></p>
-  </div>
-</section>
-
-<section class="section section--mist">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>آموزش تمرین‌های ورزشی</h2>
-      <p>تمرین‌ها بر اساس ناحیه بدن دسته‌بندی می‌شوند و محتوای آن‌ها پیش از انتشار توسط متخصص مرکز بررسی خواهد شد.</p>
-    </div>
-    <div class="exercise-grid">
-      {% for category in exercise_categories %}
-      <a class="exercise-category" href="{% url 'exercises' %}#{{ category.slug }}">
-        <span class="exercise-icon"><svg class="icon"><use href="#i-{{ category.icon }}"/></svg></span>
-        <strong>{{ category.title }}</strong>
-        <span class="category-arrow">مشاهده دسته‌بندی ←</span>
+    <div class="locations" role="region" aria-label="شعبه‌ها و تماس">
+      {% for b in BRANCHES %}
+      <a class="loc" href="{% url 'branch_detail' b.slug %}">
+        <span class="loc-ico"><svg class="icon"><use href="#i-pin"/></svg></span>
+        <span class="loc-body"><small>{{ b.name }}</small><strong>محدودهٔ {{ b.area }}</strong></span>
+        <svg class="icon loc-go"><use href="#i-arrow"/></svg>
       </a>
       {% endfor %}
+      <div class="loc loc--call">
+        <span class="loc-ico loc-ico--navy"><svg class="icon"><use href="#i-phone"/></svg></span>
+        <span class="loc-body"><small>تماس با مرکز</small>
+          {% for p in SITE.phones %}<a href="tel:{{ p.tel }}" dir="ltr"><strong>{{ p.display }}</strong></a>{% endfor %}
+        </span>
+      </div>
     </div>
-    <p class="section-more"><a class="link-strong" href="{% url 'exercises' %}">مشاهده همه دسته‌بندی‌ها</a></p>
+  </div>
+</section>
+
+<section class="section section--after-hero">
+  <div class="wrap">
+    <div class="values">
+      <div class="value"><span class="value-ico"><svg class="icon"><use href="#i-flask"/></svg></span><h3>علم دقیق</h3><p>درمان درد بر پایهٔ دانش و ارزیابی دقیق</p></div>
+      <div class="value"><span class="value-ico"><svg class="icon"><use href="#i-bolt"/></svg></span><h3>تکنولوژی پیشرفته</h3><p>بهره‌گیری از فناوری روز در درمان</p></div>
+      <div class="value"><span class="value-ico"><svg class="icon"><use href="#i-hand"/></svg></span><h3>لمس انسانی</h3><p>مراقبتی همراه با توجه و همدلی</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">شعبه‌ها</p>
+      <h2>دو شعبه در خدمت شما</h2>
+      <p>آدرس، ساعت کاری، تجهیزات و خدمات هر شعبه در صفحهٔ اختصاصی همان شعبه قرار می‌گیرد.</p>
+    </div>
+    <div class="branch-grid">{% for b in BRANCHES %}{% include "partials/_branch_panel.html" %}{% endfor %}</div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head">
-      <h2>مقالات آموزشی</h2>
-      <p>مطالب آموزشی و آگاهی‌بخش مرکز در این قسمت منتشر می‌شوند.</p>
+    <div class="section-head section-head--row">
+      <div><p class="eyebrow">خدمات</p><h2>خدمات فیزیوتراپی</h2></div>
+      <a class="link-strong" href="{% url 'services' %}">همهٔ خدمات</a>
+    </div>
+    {% if services %}
+      <ul class="svc-grid">{% for s in services %}{% include "partials/_service_row.html" %}{% endfor %}</ul>
+    {% else %}
+      {% include "partials/_empty.html" with icon="heal" title="فهرست خدمات در حال تکمیل است" text="خدمات رسمی مرکز پس از دریافت و تأیید اطلاعات در این بخش منتشر می‌شود. برای اطلاع از خدمات فعلی با مرکز تماس بگیرید." action_url=contact_url action_label="تماس با مرکز" %}
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section--navy">
+  <div class="wrap lib">
+    <div class="lib-text">
+      <p class="eyebrow eyebrow--light">کتابخانه تمرین</p>
+      <h2>آموزش تمرین‌ها، ناحیه به ناحیه</h2>
+      <p>ناحیهٔ درد را انتخاب کنید و ویدیو یا انیمیشن تمرین‌های همان بخش را ببینید. هر تمرین پیش از انتشار توسط متخصص مرکز بررسی می‌شود.</p>
+      <a class="btn btn-light" href="{% url 'exercises' %}">ورود به کتابخانه</a>
+    </div>
+    <div class="player player--mini" aria-hidden="true">
+      <div class="player-screen"><span class="play-btn"><svg class="icon"><use href="#i-play"/></svg></span><span class="player-tag">به‌زودی</span></div>
+      <ul class="playlist">
+        {% for c in exercise_categories %}
+        <li class="playlist-item"><span class="pl-ico"><svg class="icon"><use href="#i-{{ c.icon }}"/></svg></span><span>{{ c.title }}</span><small>{% if c.count %}{{ c.count }} تمرین{% else %}به‌زودی{% endif %}</small></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head section-head--row">
+      <div><p class="eyebrow">وبلاگ</p><h2>مقالات آموزشی</h2></div>
+      <a class="link-strong" href="{% url 'blog' %}">همهٔ مقالات</a>
     </div>
     {% if articles %}
       <div class="post-grid">{% for a in articles %}{% include "partials/_article_card.html" %}{% endfor %}</div>
     {% else %}
-      <div class="empty-state"><p>مقالات مرکز هنوز منتشر نشده‌اند.</p></div>
+      {% include "partials/_empty.html" with icon="doc" title="هنوز مقاله‌ای منتشر نشده است" text="مقالات پس از تهیه و تأیید متخصصان مرکز در این بخش قرار می‌گیرند." %}
     {% endif %}
-    <p class="section-more"><a class="link-strong" href="{% url 'blog' %}">مشاهده وبلاگ</a></p>
   </div>
 </section>
 
-<section class="section section--mist">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>تجربه مراجعه‌کنندگان</h2>
-      <p>نظرات واقعی پس از بررسی و تأیید مدیریت نمایش داده می‌شوند.</p>
+<section class="section section--tint">
+  <div class="wrap split">
+    <div class="rating-card">
+      <p class="eyebrow">نظرات مراجعه‌کنندگان</p>
+      {% if rating.count %}
+        <div class="rating-num">{{ rating.average }}<small>از ۵</small></div>
+        {% include "partials/_stars.html" with filled=rating.stars %}
+        <p class="rating-note">بر اساس {{ rating.count }} نظر تأییدشده</p>
+      {% else %}
+        <div class="rating-num rating-num--empty">—<small>از ۵</small></div>
+        {% include "partials/_stars.html" with filled=0 %}
+        <p class="rating-note">هنوز امتیازی ثبت نشده است. فقط نظرهای واقعی پس از تأیید مدیر نمایش داده می‌شوند.</p>
+      {% endif %}
+      <a class="btn btn-dark" href="{% url 'reviews' %}">مشاهده و ثبت نظر</a>
     </div>
-    {% if reviews %}
-      <div class="quote-grid">
-        {% for r in reviews %}
-        <figure class="quote"><blockquote>{{ r.text }}</blockquote><figcaption>{{ r.name }}</figcaption></figure>
-        {% endfor %}
-      </div>
-    {% else %}
-      <div class="empty-state"><p>هنوز نظری برای نمایش منتشر نشده است.</p></div>
-    {% endif %}
-    <p class="section-more"><a class="link-strong" href="{% url 'reviews' %}">مشاهده نظرات</a></p>
+    <div class="insta-card">
+      {% include "partials/_logo.html" %}
+      <h3>{{ SITE.instagram_username }}</h3>
+      <p>اطلاعیه‌ها و محتوای مرکز را در صفحهٔ اینستاگرام دنبال کنید.</p>
+      <a class="btn btn-outline-light" href="{{ SITE.instagram }}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-insta"/></svg>مشاهده صفحه</a>
+    </div>
   </div>
 </section>
 
 <section class="cta-band">
   <div class="wrap cta-inner">
-    <div>
-      <h2>برای دریافت نوبت با مرکز در ارتباط باشید</h2>
-      <p>درخواست نوبت پس از بررسی و تأیید مسئول مرکز قطعی خواهد شد.</p>
+    <div><h2>برای دریافت نوبت درخواست خود را ثبت کنید</h2><p>درخواست شما پس از بررسی و تأیید مسئول مرکز قطعی می‌شود.</p></div>
+    <div class="cta-actions">
+      <a class="btn btn-light btn-lg" href="{% url 'booking' %}">درخواست نوبت</a>
+      {% for p in SITE.phones|slice:":1" %}<a class="btn btn-outline-light btn-lg" href="tel:{{ p.tel }}" dir="ltr"><svg class="icon"><use href="#i-phone"/></svg>{{ p.display }}</a>{% endfor %}
     </div>
-    <a class="btn btn-primary btn-lg" href="{% url 'booking' %}">درخواست نوبت</a>
   </div>
 </section>
 {% endblock %}
 
-
+{% block extra_js %}<script src="{% static 'js/spine.js' %}" defer></script>{% endblock %}

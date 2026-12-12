@@ -1,15 +1,37 @@
 {% extends "inner.html" %}
+{% load static %}
 {% block title %}درباره مرکز{% endblock %}
 {% block crumb %}درباره مرکز{% endblock %}
 {% block page_title %}درباره مرکز سلامت{% endblock %}
-{% block page_lead %}درمان درد با علم دقیق، تکنولوژی پیشرفته و لمس انسانی؛ جایی که حرکت و زندگی دوباره برمی‌گردد.{% endblock %}
+{% block page_lead %}{{ SITE.tagline }}؛ {{ SITE.intro }}{% endblock %}
 {% block inner %}
 <section class="section">
-  <div class="wrap wrap--narrow prose">
-    <h2>مرکز تخصصی فیزیوتراپی سلامت ستاره کرمانی</h2>
-    <p>این صفحه برای معرفی تاریخچه، رویکرد درمانی، تیم تخصصی و امکانات مرکز در نظر گرفته شده است. متن نهایی پس از دریافت اطلاعات رسمی و تأییدشده از مدیریت مرکز در این قسمت قرار می‌گیرد.</p>
-    <p>مرکز در محدوده‌های عظیمیه و گوهردشت معرفی شده است. برای مشاهده اطلاعات هر شعبه، به صفحه شعبه‌ها مراجعه کنید.</p>
-    <a class="btn btn-dark" href="{% url 'branches' %}">مشاهده شعبه‌ها</a>
+  <div class="wrap about-grid">
+    <div class="about-photo"><img src="{% static 'img/brand/salamat-cover.webp' %}" alt="تصویر معرفی مرکز سلامت" width="327" height="324"></div>
+    <div class="about-copy">
+      <p class="eyebrow">معرفی</p>
+      <h2>{{ SITE.name }}</h2>
+      <p>مرکز تخصصی فیزیوتراپی سلامت ستاره کرمانی در دو محدودهٔ عظیمیه و گوهردشت معرفی شده است. شعار مرکز «{{ SITE.tagline }}» و رویکرد آن ترکیب تکنولوژی پیشرفته با لمس انسانی است.</p>
+      <p class="muted">متن کامل معرفی، سوابق و اطلاعات حرفه‌ای مرکز پس از دریافت اطلاعات رسمی و تأییدشده از مدیریت در این صفحه قرار می‌گیرد.</p>
+      <div class="about-actions"><a class="btn btn-primary" href="{% url 'branches' %}">مشاهده شعبه‌ها</a><a class="btn btn-ghost" href="{% url 'booking' %}">درخواست نوبت</a></div>
+    </div>
   </div>
 </section>
+<section class="section section--tint">
+  <div class="wrap">
+    <div class="values">
+      <div class="value"><span class="value-ico"><svg class="icon"><use href="#i-flask"/></svg></span><h3>علم دقیق</h3><p>درمان درد بر پایهٔ دانش و ارزیابی دقیق</p></div>
+      <div class="value"><span class="value-ico"><svg class="icon"><use href="#i-bolt"/></svg></span><h3>تکنولوژی پیشرفته</h3><p>بهره‌گیری از فناوری روز در درمان</p></div>
+      <div class="value"><span class="value-ico"><svg class="icon"><use href="#i-hand"/></svg></span><h3>لمس انسانی</h3><p>مراقبتی همراه با توجه و همدلی</p></div>
+    </div>
+  </div>
+</section>
+{% if gallery %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>گالری مرکز</h2></div>
+    <div class="equip-grid">{% for g in gallery %}<article class="equip"><img src="{{ g.image.url }}" alt="{{ g.title }}" loading="lazy" style="max-width:100%"><h3>{{ g.title }}</h3></article>{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
 {% endblock %}

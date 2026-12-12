@@ -1,37 +1,60 @@
 {% extends "inner.html" %}
 {% block title %}{{ branch.name }}{% endblock %}
-{% block meta_description %}اطلاعات {{ branch.name }} مرکز تخصصی فیزیوتراپی سلامت ستاره کرمانی.{% endblock %}
+{% block meta_description %}اطلاعات {{ branch.name }} مرکز تخصصی فیزیوتراپی سلامت ستاره کرمانی؛ آدرس، ساعت کاری، تجهیزات و خدمات.{% endblock %}
 {% block crumb %}<a href="{% url 'branches' %}">شعبه‌ها</a> / {{ branch.name }}{% endblock %}
 {% block page_title %}{{ branch.name }}{% endblock %}
-{% block page_lead %}اطلاعات تماس، آدرس، امکانات و خدمات این شعبه.{% endblock %}
+{% block page_lead %}{% if branch.description %}{{ branch.description }}{% else %}اطلاعات اختصاصی شعبهٔ {{ branch.area }}: آدرس، ساعت کاری، تجهیزات و خدمات.{% endif %}{% endblock %}
+
+{% block head_class %}page-head--deep{% endblock %}
 {% block inner %}
-<section class="section">
-  <div class="wrap branch-detail-grid">
-    <div class="branch-detail-main">
-      <h2>معرفی شعبه</h2>
-      <p>{{ branch.description }}</p>
-      <h2>آدرس و راه‌های ارتباطی</h2>
-      {% if branch.address %}<p>{{ branch.address }}</p>{% else %}<p>آدرس دقیق این شعبه هنوز از مرکز دریافت نشده است.</p>{% endif %}
-      {% if branch.phone %}<p><a href="tel:{{ branch.phone }}" dir="ltr">{{ branch.phone }}</a></p>{% endif %}
-      {% if branch.map_url %}
-      <a class="btn btn-ghost" href="{{ branch.map_url }}" target="_blank" rel="noopener">مشاهده مسیر در نقشه</a>
-      {% else %}
-      <div class="map-slot"><svg class="icon"><use href="#i-pin"/></svg><p>موقعیت دقیق این شعبه پس از دریافت مختصات از مرکز به نقشه متصل می‌شود.</p></div>
-      {% endif %}
-      <h2>ساعت کاری</h2>
-      {% if branch.hours %}
-      <dl class="hours">{% for day, time in branch.hours %}<div><dt>{{ day }}</dt><dd>{{ time }}</dd></div>{% endfor %}</dl>
-      {% else %}<p>ساعت کاری این شعبه هنوز تأیید نشده است.</p>{% endif %}
+<section class="section section--facts">
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact"><span class="fact-ico"><svg class="icon"><use href="#i-pin"/></svg></span><div><small>آدرس</small><strong>{% if branch.address %}{{ branch.address }}{% else %}در حال تکمیل{% endif %}</strong></div></div>
+      <div class="fact"><span class="fact-ico"><svg class="icon"><use href="#i-phone"/></svg></span><div><small>{% if branch.phone %}تلفن شعبه{% else %}تماس با مرکز{% endif %}</small>
+        {% if branch.phone %}<a href="tel:{{ branch.phone }}" dir="ltr"><strong>{{ branch.phone }}</strong></a>
+        {% else %}{% for p in SITE.phones %}<a href="tel:{{ p.tel }}" dir="ltr"><strong>{{ p.display }}</strong></a>{% endfor %}{% endif %}</div></div>
+      <div class="fact"><span class="fact-ico"><svg class="icon"><use href="#i-clock"/></svg></span><div><small>ساعت کاری</small><strong>{% if branch.hours %}{% for day, time in branch.hours %}{{ day }}: {{ time }}{% if not forloop.last %}، {% endif %}{% endfor %}{% elif branch.hours_text %}{{ branch.hours_text }}{% else %}پس از تأیید مرکز{% endif %}</strong></div></div>
     </div>
-    <aside class="branch-detail-side">
-      <h2>خدمات این شعبه</h2>
-      {% if branch.services %}<ul>{% for service in branch.services %}<li>{{ service }}</li>{% endfor %}</ul>
-      {% else %}<p>فهرست خدمات این شعبه در حال تکمیل است.</p>{% endif %}
-      <h2>تجهیزات و امکانات</h2>
-      {% if branch.equipment %}<ul>{% for item in branch.equipment %}<li>{{ item }}</li>{% endfor %}</ul>
-      {% else %}<p>اطلاعات تجهیزات پس از دریافت از مرکز اضافه می‌شود.</p>{% endif %}
-      <a class="btn btn-dark" href="{% url 'booking' %}?branch={{ branch.id }}">درخواست نوبت این شعبه</a>
-    </aside>
+
+    <div class="detail-grid">
+      <div class="detail-main">
+        <h2 class="block-title">موقعیت روی نقشه</h2>
+        {% if branch.latitude and branch.longitude %}
+          <div class="map-frame"><iframe title="نقشهٔ {{ branch.name }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={{ branch.latitude }},{{ branch.longitude }}&z=16&output=embed"></iframe></div>
+          <a class="btn btn-ghost map-btn" href="https://www.google.com/maps/dir/?api=1&destination={{ branch.latitude }},{{ branch.longitude }}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-pin"/></svg>مسیریابی با Google Maps</a>
+        {% elif branch.map_url %}
+          <a class="btn btn-primary" href="{{ branch.map_url }}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-pin"/></svg>مشاهده در Google Maps</a>
+        {% else %}
+          <div class="map-slot"><svg class="icon"><use href="#i-pin"/></svg><strong>نقشهٔ این شعبه به‌زودی</strong><p>پس از دریافت آدرس و مختصات دقیق از مرکز، نقشهٔ Google Maps و دکمهٔ مسیریابی در این بخش قرار می‌گیرد.</p></div>
+        {% endif %}
+
+        <h2 class="block-title">خدمات این شعبه</h2>
+        {% if branch.services %}<ul class="chips-list">{% for s in branch.services %}<li>{{ s }}</li>{% endfor %}</ul>
+        {% else %}{% include "partials/_empty.html" with icon="heal" title="فهرست خدمات در حال تکمیل است" text="خدماتی که در این شعبه ارائه می‌شود پس از تأیید مرکز نمایش داده می‌شود." %}{% endif %}
+
+        <h2 class="block-title">تجهیزات و امکانات</h2>
+        {% if branch.equipment %}
+          <div class="equip-grid">{% for e in branch.equipment %}<article class="equip">{% if e.image %}<img src="{{ e.image.url }}" alt="{{ e.name }}">{% endif %}<h3>{{ e.name }}</h3>{% if e.text %}<p>{{ e.text }}</p>{% endif %}</article>{% endfor %}</div>
+        {% else %}{% include "partials/_empty.html" with icon="bolt" title="اطلاعات تجهیزات در حال تکمیل است" text="فهرست دستگاه‌ها، کاربرد هر دستگاه و تصاویر واقعی پس از دریافت از مرکز اضافه می‌شود." %}{% endif %}
+      </div>
+
+      <aside class="detail-side">
+        <div class="side-card">
+          <h3>درخواست نوبت</h3>
+          <p>نوبت در {{ branch.name }} را درخواست کنید؛ مسئول مرکز آن را بررسی و تأیید می‌کند.</p>
+          <a class="btn btn-primary" href="{% url 'booking' %}?branch={{ branch.id }}">درخواست نوبت این شعبه</a>
+        </div>
+        <div class="side-card">
+          <h3>فیزیوتراپیست‌های این شعبه</h3>
+          {% if branch.staff %}<ul class="plain-list">{% for n in branch.staff %}<li>{{ n }}</li>{% endfor %}</ul>
+          {% else %}<p class="muted">اطلاعات تیم درمان پس از تأیید مرکز اضافه می‌شود.</p>{% endif %}
+        </div>
+        {% for o in other_branches %}
+        <a class="side-link" href="{% url 'branch_detail' o.slug %}"><span>{{ o.name }}</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+        {% endfor %}
+      </aside>
+    </div>
   </div>
 </section>
 {% endblock %}

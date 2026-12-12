@@ -1,0 +1,4 @@
+{% extends 'dashboard/base.html' %}{% block title %}مجوزهای مدیر{% endblock %}{% block dashboard_content %}
+<div class="dash-head"><div><h1>مجوزهای {{ manager.get_full_name|default:manager.username }}</h1><p>سطح دسترسی و محدوده شعبه‌های این حساب را تنظیم کنید.</p></div><a class="btn btn-ghost" href="{% url 'dashboard_managers' %}">بازگشت</a></div>
+<section class="panel"><form method="post" class="manager-form">{% csrf_token %}{{ form.non_field_errors }}{% for field in form %}{% if field.field.widget.allow_multiple_selected %}<fieldset><legend>{{ field.label }}</legend>{{ field }}{% else %}<label>{{ field.label }}{{ field }}{% endif %}{% if field.errors %}<small class="field-error">{{ field.errors|join:', ' }}</small>{% endif %}{% if field.field.widget.allow_multiple_selected %}</fieldset>{% else %}</label>{% endif %}{% endfor %}<button class="btn btn-primary" type="submit">ذخیره دسترسی‌ها</button></form></section>
+{% endblock %}

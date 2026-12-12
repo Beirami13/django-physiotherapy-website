@@ -4,13 +4,13 @@
 {% block page_title %}مقالات و آموزش‌ها{% endblock %}
 {% block page_lead %}مطالب آموزشی مرکز پس از تهیه و تأیید متخصصان در این بخش منتشر می‌شوند.{% endblock %}
 {% block inner %}
-<section class="section">
-  <div class="wrap">
-    {% if articles %}
-    <div class="post-grid">{% for a in articles %}{% include "partials/_article_card.html" %}{% endfor %}</div>
-    {% else %}
-    <div class="empty-state"><p>هنوز مقاله‌ای منتشر نشده است.</p></div>
-    {% endif %}
-  </div>
-</section>
+<section class="section"><div class="wrap">
+  <form class="search" role="search" method="get">
+    <svg class="icon"><use href="#i-search"/></svg>
+    <input type="search" name="q" value="{{ query }}" placeholder="جست‌وجو در مقالات" aria-label="جست‌وجو در مقالات">
+  </form>
+  {% if articles %}<div class="post-grid">{% for a in articles %}{% include "partials/_article_card.html" %}{% endfor %}</div>
+  {% elif query %}{% include "partials/_empty.html" with icon="search" title="نتیجه‌ای پیدا نشد" text="عبارت دیگری را جست‌وجو کنید." %}
+  {% else %}{% include "partials/_empty.html" with icon="doc" title="هنوز مقاله‌ای منتشر نشده است" text="مقالات آموزشی پس از تأیید متخصصان مرکز در این صفحه قرار می‌گیرند." %}{% endif %}
+</div></section>
 {% endblock %}

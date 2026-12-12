@@ -1,7 +1,6 @@
-<article class="staff-card tone-{{ forloop.counter0 }}">
-  <div class="avatar" aria-hidden="true">{{ p.initial }}</div>
+<article class="staff-card">
+  <div class="avatar" aria-hidden="true">{% if p.photo %}<img src="{{ p.photo.url }}" alt="{{ p.name }}">{% else %}{{ p.initial }}{% endif %}</div>
   <h3>{{ p.name }}</h3>
   <p class="staff-role">{{ p.role }}</p>
-  <p class="staff-bio">{{ p.bio }}</p>
-  <a class="link-strong" href="{% url 'booking' %}?staff={{ p.id }}">رزرو با این متخصص</a>
+  {% if p.bio %}<p class="staff-bio">{{ p.bio }}</p>{% endif %}
 </article>

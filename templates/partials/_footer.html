@@ -3,43 +3,38 @@
     <div class="footer-about">
       <a class="brand brand-light" href="{% url 'home' %}">
         {% include "partials/_logo.html" %}
-        <span class="brand-name">{{ SITE.name }}</span>
+        <span class="brand-copy"><strong>{{ SITE.short_name }}</strong><small>مرکز تخصصی فیزیوتراپی</small></span>
       </a>
-      <p>{{ SITE.tagline }}</p>
-      <a href="{{ SITE.instagram }}" target="_blank" rel="noopener">{{ SITE.instagram_username }}</a>
+      <p>{{ SITE.tagline }}. {{ SITE.intro }}</p>
+      <a class="footer-insta" href="{{ SITE.instagram }}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-insta"/></svg>{{ SITE.instagram_username }}</a>
     </div>
     <div>
       <h2 class="footer-title">دسترسی سریع</h2>
       <ul class="footer-links">
         <li><a href="{% url 'about' %}">درباره مرکز</a></li>
-        <li><a href="{% url 'branches' %}">شعبه‌ها</a></li>
         <li><a href="{% url 'services' %}">خدمات</a></li>
-        <li><a href="{% url 'exercises' %}">تمرین‌ها</a></li>
+        <li><a href="{% url 'exercises' %}">کتابخانه تمرین</a></li>
         <li><a href="{% url 'blog' %}">وبلاگ</a></li>
         <li><a href="{% url 'reviews' %}">نظرات</a></li>
         <li><a href="{% url 'booking' %}">درخواست نوبت</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">شعبه‌ها</h2>
+      <ul class="footer-links">
+        {% for b in BRANCHES %}<li><a href="{% url 'branch_detail' b.slug %}">{{ b.name }}</a></li>{% endfor %}
         <li><a href="{% url 'contact' %}">تماس با ما</a></li>
       </ul>
     </div>
     <div>
       <h2 class="footer-title">شماره‌های تماس</h2>
       <ul class="footer-contact">
-        {% for phone in SITE.phones %}
-        <li><svg class="icon"><use href="#i-phone"/></svg><a href="tel:{{ phone }}" dir="ltr">{{ phone }}</a></li>
-        {% endfor %}
-      </ul>
-    </div>
-    <div>
-      <h2 class="footer-title">شعبه‌ها</h2>
-      <ul class="footer-links">
-        {% for b in BRANCHES %}
-        <li><a href="{% url 'branch_detail' b.slug %}">{{ b.name }}</a></li>
-        {% endfor %}
+        {% for p in SITE.phones %}<li><svg class="icon"><use href="#i-phone"/></svg><a href="tel:{{ p.tel }}" dir="ltr">{{ p.display }}</a></li>{% endfor %}
       </ul>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <span>© {{ SITE.name }}. تمام حقوق محفوظ است.</span>
-    <span>محتوای آموزشی جایگزین ارزیابی و درمان تخصصی نیست.</span>
+    <span>© {{ SITE.name }}</span>
+    <span>محتوای آموزشی سایت جایگزین ارزیابی و درمان تخصصی نیست.</span>
   </div>
 </footer>

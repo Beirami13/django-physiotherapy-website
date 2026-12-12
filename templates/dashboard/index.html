@@ -1,26 +1,6 @@
-{% extends "dashboard/base.html" %}
-{% block title %}داشبورد{% endblock %}
-{% block dashboard_content %}
-<header class="dashboard-topbar">
-  <div><p class="dashboard-kicker">پنل مدیریت</p><h1>نمای کلی مرکز</h1><p>خلاصه‌ای از وضعیت سایت و درخواست‌های مراجعه‌کنندگان</p></div>
-  <span class="dashboard-user">حساب مدیر</span>
-</header>
-<div class="dashboard-notice">این صفحه اسکلت اولیه رابط مدیریت است. اتصال آن به اطلاعات واقعی و محدودسازی دسترسی‌ها در مرحله پیاده‌سازی احراز هویت انجام می‌شود.</div>
-<section class="dashboard-stats">
-  <article><span>درخواست‌های جدید</span><strong>—</strong><small>پس از اتصال نوبت‌دهی</small></article>
-  <article><span>نوبت‌های امروز</span><strong>—</strong><small>پس از اتصال تقویم</small></article>
-  <article><span>نظرات در انتظار بررسی</span><strong>—</strong><small>پس از فعال‌شدن نظرات</small></article>
-  <article><span>پیام‌های خوانده‌نشده</span><strong>—</strong><small>پس از فعال‌شدن فرم تماس</small></article>
-</section>
-<section class="dashboard-panel">
-  <div class="dashboard-panel-head"><h2>دسترسی سریع</h2><span>بخش‌های مدیریتی</span></div>
-  <div class="dashboard-shortcuts">
-    <a href="#"><strong>مدیریت نوبت‌ها</strong><span>بررسی، تأیید و تغییر درخواست‌ها</span></a>
-    <a href="#"><strong>مدیریت شعبه‌ها</strong><span>آدرس، ساعت کاری، تجهیزات و تصاویر</span></a>
-    <a href="#"><strong>خدمات و تیم درمان</strong><span>اطلاعات خدمات و فیزیوتراپیست‌ها</span></a>
-    <a href="#"><strong>تمرین‌ها و ویدیوها</strong><span>دسته‌بندی و انتشار محتوای آموزشی</span></a>
-    <a href="#"><strong>وبلاگ</strong><span>نوشتن و انتشار مقاله</span></a>
-    <a href="#"><strong>نظرات و پیام‌ها</strong><span>بررسی محتوای ارسالی کاربران</span></a>
-  </div>
-</section>
+{% extends 'dashboard/base.html' %}{% block title %}نمای کلی{% endblock %}{% block dashboard_content %}
+<div class="dash-head"><div><h1>نمای کلی مرکز</h1><p>خلاصه وضعیت درخواست‌های ثبت‌شده در سامانه</p></div><a class="btn btn-primary" href="{% url 'dashboard_appointments' %}">مشاهده درخواست‌ها</a></div>
+{% if unread_count %}<div class="notice">{{ unread_count }} اعلان خوانده‌نشده دارید. <a class="table-link" href="{% url 'dashboard_inbox' %}">مشاهده</a></div>{% endif %}
+<section class="stat-grid"><article class="stat"><span class="stat-ico stat-ico--teal">▣</span><p>درخواست‌های در انتظار</p><strong>{{ pending_count }}</strong></article><article class="stat"><span class="stat-ico stat-ico--navy">◷</span><p>نوبت‌های امروز</p><strong>{{ today_count }}</strong></article><article class="stat"><span class="stat-ico stat-ico--amber">✓</span><p>نوبت‌های تأییدشده</p><strong>{{ confirmed_count }}</strong></article><article class="stat"><span class="stat-ico stat-ico--rose">▤</span><p>کل درخواست‌ها</p><strong>{{ total_count }}</strong></article></section>
+<section class="panel"><div class="panel-head"><h2>آخرین درخواست‌ها</h2><a class="link-strong" href="{% url 'dashboard_appointments' %}">همه درخواست‌ها</a></div>{% if latest_appointments %}<div class="table-wrap"><table class="table"><thead><tr><th>نام مراجع</th><th>شماره تماس</th><th>شعبه</th><th>تاریخ ترجیحی</th><th>وضعیت</th><th></th></tr></thead><tbody>{% for a in latest_appointments %}<tr><td>{{ a.full_name }}</td><td dir="ltr">{{ a.phone }}</td><td>{{ a.branch }}</td><td>{{ a.preferred_date|default:'—' }}</td><td>{{ a.get_status_display }}</td><td><a class="table-link" href="{% url 'dashboard_appointment_detail' a.pk %}">بررسی</a></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-dash"><strong>هنوز درخواستی ثبت نشده است</strong><p>درخواست‌های ثبت‌شده از طریق فرم سایت در این بخش نمایش داده می‌شوند.</p></div>{% endif %}</section>
 {% endblock %}

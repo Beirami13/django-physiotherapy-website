@@ -6,6 +6,6 @@
 {% block inner %}
 <section class="section"><div class="wrap">
   {% if staff %}<div class="staff-grid">{% for p in staff %}{% include "partials/_staff_card.html" %}{% endfor %}</div>
-  {% else %}<div class="empty-state"><p>اطلاعات اعضای تیم درمان هنوز ثبت نشده است.</p></div>{% endif %}
+  {% else %}{% include "partials/_empty.html" with icon="users" title="اطلاعات تیم درمان هنوز ثبت نشده است" text="نام، تخصص و سوابق تأییدشدهٔ فیزیوتراپیست‌ها پس از دریافت از مرکز اضافه می‌شود." %}{% endif %}
 </div></section>
 {% endblock %}

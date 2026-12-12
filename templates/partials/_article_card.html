@@ -1,11 +1,9 @@
 <article class="post-card">
-  <a class="post-cover tone-{{ a.tone }}" href="{% url 'blog_detail' a.slug %}" aria-hidden="true" tabindex="-1">
-    <svg class="icon"><use href="#i-spine"/></svg>
-  </a>
+  <a class="post-cover" href="{% url 'blog_detail' a.slug %}" aria-hidden="true" tabindex="-1">{% if a.cover %}<img src="{{ a.cover.url }}" alt="">{% else %}<svg class="icon"><use href="#i-spine"/></svg>{% endif %}</a>
   <div class="post-body">
-    <p class="post-meta">{{ a.category }}، {{ a.date }}</p>
+    <p class="post-meta">{{ a.category }}{% if a.date %}، {{ a.date }}{% endif %}</p>
     <h3><a href="{% url 'blog_detail' a.slug %}">{{ a.title }}</a></h3>
     <p>{{ a.excerpt }}</p>
-    <p class="post-read">زمان مطالعه: {{ a.read }} دقیقه</p>
+    {% if a.read %}<p class="post-read">زمان مطالعه: {{ a.read }} دقیقه</p>{% endif %}
   </div>
 </article>

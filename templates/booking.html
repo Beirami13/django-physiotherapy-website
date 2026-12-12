@@ -1,22 +1,71 @@
 {% extends "inner.html" %}
+{% load static %}
 {% block title %}درخواست نوبت{% endblock %}
-{% block crumb %}نوبت‌دهی{% endblock %}
+{% block meta_description %}درخواست نوبت در مرکز تخصصی فیزیوتراپی سلامت ستاره کرمانی؛ نوبت پس از تأیید مسئول مرکز قطعی می‌شود.{% endblock %}
+{% block crumb %}درخواست نوبت{% endblock %}
 {% block page_title %}درخواست نوبت{% endblock %}
-{% block page_lead %}درخواست نوبت پس از بررسی مسئول مرکز تأیید می‌شود و ثبت فرم به معنی قطعی‌شدن نوبت نیست.{% endblock %}
+{% block page_lead %}ثبت درخواست به معنی قطعی‌شدن نوبت نیست؛ مسئول مرکز درخواست را بررسی و نتیجه را اعلام می‌کند.{% endblock %}
+
 {% block inner %}
 <section class="section">
-  <div class="wrap wrap--narrow">
-    <div class="booking-notice">
-      <span class="notice-icon"><svg class="icon"><use href="#i-calendar"/></svg></span>
-      <h2>سامانه نوبت‌دهی در حال آماده‌سازی است</h2>
-      <p>برای جلوگیری از نمایش ساعت‌های غیرواقعی، انتخاب زمان تا زمان دریافت برنامه کاری تأییدشده شعبه‌ها فعال نشده است.</p>
-      <p>برای هماهنگی نوبت می‌توانید از شماره‌های تماس اعلام‌شده در صفحه اینستاگرام مرکز استفاده کنید.</p>
-      <div class="phone-actions">
-        {% for phone in SITE.phones %}
-        <a class="btn btn-dark" href="tel:{{ phone }}" dir="ltr">{{ phone }}</a>
-        {% endfor %}
+  <div class="wrap booking-grid">
+    <form class="card-form" method="post" data-booking data-slots-url="{% url 'booking_slots' %}">
+      {% csrf_token %}
+      <h2>مشخصات درخواست</h2>
+      <p class="form-banner"><svg class="icon"><use href="#i-shield"/></svg>این فرم درخواست شما را ثبت می‌کند؛ نوبت پس از بررسی و تأیید مسئول مرکز قطعی خواهد شد.</p>
+
+      <fieldset class="field">
+        <legend class="label">شعبه</legend>
+        <div class="choice-row">
+          {% for b in BRANCHES %}
+          <label class="choice"><input type="radio" name="branch" value="{{ b.name }}" required{% if b.name == selected_branch %} checked{% endif %}><span><svg class="icon"><use href="#i-pin"/></svg><strong>{{ b.name }}</strong><small>محدودهٔ {{ b.area }}</small></span></label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <div class="field">
+        {% if services %}
+        <label for="b-service">خدمت</label>
+        <select id="b-service" name="service"><option value="">انتخاب نشده</option>{% for s in services %}<option value="{{ s.title }}"{% if form.service.value == s.title %} selected{% endif %}>{{ s.title }}</option>{% endfor %}</select>
+        {% else %}
+        <label for="b-service">مشکل یا خدمت موردنظر (اختیاری)</label>
+        <input id="b-service" name="service" type="text" value="{{ form.service.value|default:'' }}" placeholder="مثلاً: درد کمر">
+        {% endif %}
       </div>
-    </div>
+
+      <div class="field-row">
+        <div class="field"><label for="b-date">تاریخ ترجیحی</label><input id="b-date" name="preferred_date" type="date" min="{{ today }}" value="{{ form.preferred_date.value|default:'' }}" dir="ltr"></div>
+        <div class="field"><label for="b-time">بازهٔ زمانی ترجیحی</label>
+          <select id="b-time" name="preferred_time"><option value="">هر زمان</option><option{% if form.preferred_time.value == "صبح" %} selected{% endif %}>صبح</option><option{% if form.preferred_time.value == "بعدازظهر" %} selected{% endif %}>بعدازظهر</option><option{% if form.preferred_time.value == "عصر" %} selected{% endif %}>عصر</option></select></div>
+      </div>
+
+      <div class="field" data-slot-box hidden>
+        <label for="b-day">روزهای کاری (شمسی)</label><select id="b-day" data-days></select>
+        <label for="b-start">ساعت خالی</label><select id="b-start" name="start_time" data-times></select>
+      </div>
+
+      <div class="field-row">
+        <div class="field"><label for="b-name">نام و نام خانوادگی</label><input id="b-name" name="full_name" type="text" value="{{ form.full_name.value|default:'' }}" autocomplete="name" required></div>
+        <div class="field"><label for="b-phone">شمارهٔ موبایل</label><input id="b-phone" name="phone" type="tel" value="{{ form.phone.value|default:'' }}" inputmode="numeric" dir="ltr" placeholder="09123456789" autocomplete="tel" required></div>
+      </div>
+      <div class="field"><label for="b-note">توضیح (اختیاری)</label><textarea id="b-note" name="note" rows="3">{{ form.note.value|default:'' }}</textarea><small class="hint">لطفاً اطلاعات پزشکی حساس را در این فرم ننویسید.</small></div>
+
+      <button class="btn btn-primary btn-lg" type="submit"><svg class="icon"><use href="#i-calendar"/></svg>ثبت درخواست</button>
+      {% if form.errors %}<div class="form-banner">لطفاً خطاهای فرم را بررسی کنید: {{ form.errors }}</div>{% endif %}
+    </form>
+
+    <aside class="process">
+      <h3>مسیر درخواست شما</h3>
+      <ol>
+        <li><span class="dot dot--wait"></span><div><strong>در انتظار بررسی</strong><small>درخواست ثبت می‌شود و کد پیگیری می‌گیرید.</small></div></li>
+        <li><span class="dot dot--ok"></span><div><strong>تأیید شده</strong><small>مسئول مرکز زمان نوبت را تأیید می‌کند.</small></div></li>
+        <li><span class="dot dot--no"></span><div><strong>رد یا تغییر زمان</strong><small>در صورت پُر بودن زمان، زمان جایگزین اعلام می‌شود.</small></div></li>
+      </ol>
+      <p><a class="link-strong" href="{% url 'track' %}">پیگیری یا لغو نوبت</a></p>
+      <p class="process-note">درخواست‌های بررسی‌نشده برای مدت محدود زمان را نگه می‌دارند و در صورت عدم رسیدگی منقضی می‌شوند.</p>
+    </aside>
   </div>
 </section>
 {% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/booking.js' %}" defer></script>{% endblock %}

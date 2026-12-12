@@ -1,27 +1,49 @@
 {% extends "inner.html" %}
+{% load static %}
 {% block title %}تماس با مرکز{% endblock %}
+{% block meta_description %}راه‌های تماس با مرکز تخصصی فیزیوتراپی سلامت ستاره کرمانی: شماره‌های تماس، اینستاگرام و شعبه‌های عظیمیه و گوهردشت.{% endblock %}
 {% block crumb %}تماس با ما{% endblock %}
 {% block page_title %}ارتباط با مرکز سلامت{% endblock %}
-{% block page_lead %}برای دریافت اطلاعات و هماهنگی مراجعه، از راه‌های ارتباطی زیر استفاده کنید.{% endblock %}
+{% block page_lead %}برای هماهنگی مراجعه و دریافت اطلاعات، از راه‌های زیر با ما در تماس باشید.{% endblock %}
 {% block inner %}
 <section class="section">
   <div class="wrap contact-grid">
-    <div class="contact-side">
-      <h2>شماره‌های تماس اعلام‌شده</h2>
-      <ul class="contact-list">
-        {% for phone in SITE.phones %}
-        <li><svg class="icon"><use href="#i-phone"/></svg><a href="tel:{{ phone }}" dir="ltr">{{ phone }}</a></li>
-        {% endfor %}
-        <li><svg class="icon"><use href="#i-pin"/></svg><span>محدوده‌های معرفی‌شده: عظیمیه و گوهردشت</span></li>
-        <li><svg class="icon"><use href="#i-mail"/></svg><a href="{{ SITE.instagram }}" target="_blank" rel="noopener">صفحه اینستاگرام مرکز</a></li>
-      </ul>
-      <p class="contact-note">شماره‌ها فعلاً به‌عنوان شماره‌های عمومی درج‌شده در اینستاگرام نمایش داده می‌شوند؛ شماره اختصاصی هر شعبه باید جداگانه تأیید شود.</p>
+    <div class="contact-cards">
+      <div class="c-card">
+        <span class="c-ico"><svg class="icon"><use href="#i-phone"/></svg></span>
+        <div><small>شمارهٔ تماس مرکز</small>{% for p in SITE.phones %}<a href="tel:{{ p.tel }}" dir="ltr"><strong>{{ p.display }}</strong></a>{% endfor %}</div>
+      </div>
+      <a class="c-card" href="{{ SITE.instagram }}" target="_blank" rel="noopener">
+        <span class="c-ico c-ico--navy"><svg class="icon"><use href="#i-insta"/></svg></span>
+        <div><small>اینستاگرام</small><strong dir="ltr">{{ SITE.instagram_username }}</strong></div>
+      </a>
+      {% for b in BRANCHES %}
+      <a class="c-card" href="{% url 'branch_detail' b.slug %}">
+        <span class="c-ico"><svg class="icon"><use href="#i-pin"/></svg></span>
+        <div><small>{{ b.name }}</small><strong>{% if b.address %}{{ b.address }}{% else %}محدودهٔ {{ b.area }}{% endif %}</strong></div>
+      </a>
+      {% endfor %}
+      <p class="muted small">شماره‌ها شمارهٔ عمومی مرکزند. شمارهٔ اختصاصی و آدرس دقیق هر شعبه پس از تأیید مرکز اضافه می‌شود.</p>
     </div>
-    <aside class="contact-side">
-      <h2>موقعیت شعبه‌ها</h2>
-      <p>آدرس کامل و مختصات دقیق هر شعبه هنوز دریافت نشده است. پس از تأیید اطلاعات، نقشه جداگانه هر شعبه در این قسمت قرار می‌گیرد.</p>
-      <a class="btn btn-ghost" href="{% url 'branches' %}">مشاهده شعبه‌ها</a>
-    </aside>
+
+    <form class="card-form" method="post">
+      {% csrf_token %}<div hidden><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+      <h2>ارسال پیام</h2>
+      <p class="form-banner"><svg class="icon"><use href="#i-shield"/></svg>پیام شما برای مدیر مرکز ثبت می‌شود.</p>
+      <div class="field"><label for="c-name">نام و نام خانوادگی</label><input id="c-name" name="name" type="text" autocomplete="name" minlength="3" maxlength="100" value="{{ form.name.value|default:'' }}" required></div>
+      <div class="field"><label for="c-phone">شمارهٔ موبایل</label><input id="c-phone" name="phone" type="tel" inputmode="numeric" dir="ltr" placeholder="09123456789" autocomplete="tel" value="{{ form.phone.value|default:'' }}" required></div>
+      <div class="field"><label for="c-subject">موضوع</label><input id="c-subject" name="subject" type="text" maxlength="120" value="{{ form.subject.value|default:'' }}"></div>
+      <div class="field"><label for="c-msg">پیام</label><textarea id="c-msg" name="message" rows="4" maxlength="3000" required>{{ form.message.value|default:'' }}</textarea></div>
+      <button class="btn btn-dark btn-lg" type="submit">ارسال پیام</button>
+      {% if form.errors %}<div class="form-banner">{% for field in form %}{% for e in field.errors %}<p>{{ field.label }}: {{ e }}</p>{% endfor %}{% endfor %}</div>{% endif %}
+      {% if sent %}<div class="form-result"><strong>پیام شما ثبت شد.</strong></div>{% endif %}
+    </form>
   </div>
 </section>
+{% if faq %}
+<section class="section section--tint"><div class="wrap wrap--narrow">
+  <div class="section-head"><h2>پرسش‌های متداول</h2></div>
+  <div class="faq">{% for q, a in faq %}<details><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}</div>
+</div></section>
+{% endif %}
 {% endblock %}

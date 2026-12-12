@@ -1,0 +1,23 @@
+{% extends "inner.html" %}{% load jalali_tags %}
+{% block title %}پیگیری نوبت{% endblock %}
+{% block crumb %}پیگیری نوبت{% endblock %}
+{% block page_title %}پیگیری و لغو نوبت{% endblock %}
+{% block page_lead %}کد پیگیری و شماره تماس ثبت‌شده را وارد کنید.{% endblock %}
+{% block inner %}
+<section class="section"><div class="wrap wrap--narrow">
+  <form class="card-form" method="post">{% csrf_token %}
+    <div class="field"><label for="t-code">کد پیگیری</label><input id="t-code" name="code" dir="ltr" value="{{ code }}" required></div>
+    <div class="field"><label for="t-phone">شماره موبایل</label><input id="t-phone" name="phone" type="tel" dir="ltr" value="{{ phone }}" required></div>
+    <button class="btn btn-primary" type="submit">پیگیری</button>
+    {% if error %}<div class="form-banner">{{ error }}</div>{% endif %}
+  </form>
+  {% if appointment %}<div class="empty-state">
+    <h2>{{ appointment.get_status_display }}</h2>
+    <p>{{ appointment.full_name }} - {{ appointment.branch }}</p>
+    <p>{{ appointment.preferred_date|jalali|default:'تاریخ تعیین نشده' }}{% if appointment.start_time %} - ساعت {{ appointment.start_time|time:'H:i' }}{% endif %}</p>
+    {% if can_cancel %}<form method="post" onsubmit="return confirm('نوبت لغو شود؟')">{% csrf_token %}
+      <input type="hidden" name="code" value="{{ code }}"><input type="hidden" name="phone" value="{{ phone }}">
+      <button class="btn btn-ghost" type="submit" name="action" value="cancel">لغو نوبت</button></form>{% endif %}
+  </div>{% endif %}
+</div></section>
+{% endblock %}

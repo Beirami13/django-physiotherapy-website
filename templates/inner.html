@@ -1,13 +1,11 @@
 {% extends "base.html" %}
-{# قالب میانی برای همهٔ صفحات داخلی: سربرگ صفحه + محتوا #}
+{# قالب میانی همهٔ صفحات داخلی: سربرگ + مسیر صفحه + محتوا #}
 
 {% block content %}
-<section class="page-head">
+<section class="page-head {% block head_class %}{% endblock %}">
   <div class="wrap">
     <nav class="crumbs" aria-label="مسیر صفحه">
-      <a href="{% url 'home' %}">خانه</a>
-      <span aria-hidden="true">/</span>
-      <span>{% block crumb %}{% endblock %}</span>
+      <a href="{% url 'home' %}">خانه</a><span aria-hidden="true">/</span><span>{% block crumb %}{% endblock %}</span>
     </nav>
     <h1>{% block page_title %}{% endblock %}</h1>
     <p class="lead">{% block page_lead %}{% endblock %}</p>

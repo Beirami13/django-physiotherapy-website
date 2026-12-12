@@ -1,13 +1,17 @@
 {% extends "inner.html" %}
 {% block title %}شعبه‌های مرکز{% endblock %}
+{% block meta_description %}شعبه‌های عظیمیه و گوهردشت مرکز تخصصی فیزیوتراپی سلامت ستاره کرمانی.{% endblock %}
 {% block crumb %}شعبه‌ها{% endblock %}
 {% block page_title %}شعبه‌های مرکز سلامت{% endblock %}
-{% block page_lead %}مرکز در محدوده‌های عظیمیه و گوهردشت معرفی شده است. جزئیات هر شعبه در صفحه اختصاصی آن قرار می‌گیرد.{% endblock %}
+{% block page_lead %}مرکز در دو محدودهٔ عظیمیه و گوهردشت فعالیت دارد. برای دیدن جزئیات هر شعبه، وارد صفحهٔ اختصاصی آن شوید.{% endblock %}
 {% block inner %}
 <section class="section">
   <div class="wrap">
-    <div class="branch-grid">
-      {% for b in branches %}{% include "partials/_branch_panel.html" %}{% endfor %}
+    <div class="branch-grid">{% for b in branches %}{% include "partials/_branch_panel.html" %}{% endfor %}</div>
+    <div class="note-card">
+      <svg class="icon"><use href="#i-phone"/></svg>
+      <p>شماره‌های زیر شمارهٔ عمومی مرکز هستند و به شعبهٔ خاصی نسبت داده نشده‌اند.</p>
+      <span class="note-phones">{% for p in SITE.phones %}<a href="tel:{{ p.tel }}" dir="ltr">{{ p.display }}</a>{% endfor %}</span>
     </div>
   </div>
 </section>

@@ -1,0 +1,3 @@
+{% extends 'dashboard/base.html' %}{% block title %}ثبت نوبت{% endblock %}{% block dashboard_content %}
+<div class="dash-head"><div><h1>ثبت نوبت توسط مدیر</h1><p>برای مراجعه‌کننده تلفنی یا حضوری نوبت ثبت کنید.</p></div><a class="btn btn-ghost" href="{% url 'dashboard_appointments' %}">بازگشت</a></div>
+<section class="panel"><form method="post" class="manager-form">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary" type="submit">ثبت نوبت</button></form></section>{% endblock %}

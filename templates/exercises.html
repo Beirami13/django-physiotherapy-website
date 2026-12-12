@@ -1,22 +1,169 @@
+
 {% extends "inner.html" %}
-{% block title %}آموزش تمرین‌های ورزشی{% endblock %}
-{% block meta_description %}دسته‌بندی آموزش‌های تمرینی مرکز فیزیوتراپی سلامت ستاره کرمانی.{% endblock %}
+{% load static %}
+
+{% block title %}کتابخانه تمرین‌های ورزشی{% endblock %}
+
+{% block meta_description %}
+آموزش تمرین‌های ورزشی به تفکیک ناحیهٔ بدن در مرکز تخصصی فیزیوتراپی سلامت ستاره کرمانی.
+{% endblock %}
+
 {% block crumb %}تمرین‌ها{% endblock %}
 {% block page_title %}کتابخانه تمرین‌های ورزشی{% endblock %}
-{% block page_lead %}تمرین‌ها بر اساس ناحیه بدن دسته‌بندی می‌شوند. محتوای آموزشی پیش از انتشار باید توسط متخصص مرکز تأیید شود.{% endblock %}
+
+{% block page_lead %}
+ناحیهٔ بدن را انتخاب کنید و تمرین‌های همان بخش را ببینید. محتوا فقط پس از تأیید متخصص مرکز منتشر می‌شود.
+{% endblock %}
+
 {% block inner %}
 <section class="section">
-  <div class="wrap">
-    <div class="exercise-grid exercise-grid--large">
-      {% for category in categories %}
-      <article class="exercise-category" id="{{ category.slug }}">
-        <span class="exercise-icon"><svg class="icon"><use href="#i-{{ category.icon }}"/></svg></span>
-        <h2>{{ category.title }}</h2>
-        <p>{{ category.description }}</p>
-        <span class="category-empty">ویدیوها و تمرین‌های این دسته پس از بارگذاری محتوای تأییدشده نمایش داده می‌شوند.</span>
-      </article>
-      {% endfor %}
+    <div class="wrap" data-library>
+
+        <div class="tabs" role="tablist" aria-label="ناحیهٔ بدن">
+            {% for c in categories %}
+                <button
+                    class="tab"
+                    type="button"
+                    role="tab"
+                    id="tab-{{ c.slug }}"
+                    aria-controls="panel-{{ c.slug }}"
+                    aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                    tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+                    data-tab="{{ c.slug }}"
+                >
+                    <svg class="icon">
+                        <use href="#i-{{ c.icon }}"/>
+                    </svg>
+                    {{ c.title }}
+                    <small>{{ c.count }}</small>
+                </button>
+            {% endfor %}
+        </div>
+
+        {% for c in categories %}
+            <div
+                class="tab-panel"
+                role="tabpanel"
+                id="panel-{{ c.slug }}"
+                aria-labelledby="tab-{{ c.slug }}"
+                data-panel="{{ c.slug }}"
+                {% if not forloop.first %}hidden{% endif %}
+            >
+
+                {% if c.items %}
+                    <div class="player" data-player>
+
+                        <div class="player-main">
+
+                            {% with first=c.items.0 %}
+                                <div class="player-screen player-screen--live" data-screen>
+                                    {% if first.video_file %}
+                                        <video
+                                            controls
+                                            preload="metadata"
+                                            {% if first.video_thumbnail %}
+                                                poster="{{ first.video_thumbnail.url }}"
+                                            {% endif %}
+                                        >
+                                            <source src="{{ first.video_file }}" type="video/mp4">
+                                            مرورگر شما از پخش ویدئو پشتیبانی نمی‌کند.
+                                        </video>
+                                    {% else %}
+                                        <span class="play-btn">
+                                            <svg class="icon">
+                                                <use href="#i-play"/>
+                                            </svg>
+                                        </span>
+                                    {% endif %}
+                                </div>
+
+                                <div class="player-info">
+                                    <h3 data-title>{{ first.title }}</h3>
+                                    <p data-desc>{{ first.description }}</p>
+
+                                    <ul class="tips" data-tips>
+                                        {% for t in first.tips %}
+                                            <li>{{ t }}</li>
+                                        {% endfor %}
+                                    </ul>
+
+                                    <p class="approved" data-approved>
+                                        {% if first.approved_by %}
+                                            تأیید محتوا: {{ first.approved_by }}
+                                        {% endif %}
+                                    </p>
+                                </div>
+                            {% endwith %}
+
+                        </div>
+
+                        <ul class="playlist">
+                            {% for e in c.items %}
+                                <li>
+                                    <button
+                                        type="button"
+                                        class="playlist-item{% if forloop.first %} is-active{% endif %}"
+                                        data-ex
+                                        data-video="{{ e.video_file }}"
+                                        data-poster="{% if e.video_thumbnail %}{{ e.video_thumbnail.url }}{% endif %}"
+                                        data-title="{{ e.title }}"
+                                        data-desc="{{ e.description }}"
+                                        data-tips="{{ e.tips|join:'|' }}"
+                                        data-approved="{{ e.approved_by }}"
+                                    >
+                                        <span class="pl-ico">
+                                            <svg class="icon">
+                                                <use href="#i-play"/>
+                                            </svg>
+                                        </span>
+                                        <span>{{ e.title }}</span>
+                                    </button>
+                                </li>
+                            {% endfor %}
+                        </ul>
+
+                    </div>
+
+                {% else %}
+                    <div class="player player--empty">
+                        <div class="player-main">
+                            <div class="player-screen">
+                                <span class="play-btn">
+                                    <svg class="icon">
+                                        <use href="#i-play"/>
+                                    </svg>
+                                </span>
+                                <span class="player-tag">به‌زودی</span>
+                            </div>
+
+                            <div class="player-info">
+                                <h3>تمرین‌های {{ c.title }}</h3>
+                                <p>
+                                    ویدئوهای این بخش پس از بررسی و تأیید متخصص مرکز منتشر می‌شوند.
+                                </p>
+                            </div>
+                        </div>
+
+                        <ul class="playlist playlist--empty">
+                            <li>هنوز تمرینی برای این بخش منتشر نشده است.</li>
+                        </ul>
+                    </div>
+                {% endif %}
+
+            </div>
+        {% endfor %}
+
+        <p class="disclaimer">
+            <svg class="icon">
+                <use href="#i-shield"/>
+            </svg>
+            تمرین‌های آموزشی نسخهٔ درمانی شخصی نیستند. در صورت وجود درد یا محدودیت، پیش از شروع با فیزیوتراپیست مشورت کنید.
+        </p>
+
     </div>
-  </div>
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/exercises.js' %}" defer></script>
 {% endblock %}

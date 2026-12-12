@@ -1,20 +1,61 @@
 {% extends "inner.html" %}
-{% block title %}نظرات مراجعه‌کنندگان{% endblock %}
+{% load static %}
+{% block title %}نظرات و امتیاز مراجعه‌کنندگان{% endblock %}
 {% block crumb %}نظرات{% endblock %}
 {% block page_title %}تجربه مراجعه‌کنندگان{% endblock %}
-{% block page_lead %}نظرات ثبت‌شده پس از بررسی مدیریت در این صفحه نمایش داده می‌شوند.{% endblock %}
+{% block page_lead %}نظرات ثبت‌شده پس از بررسی مدیر منتشر می‌شوند. فقط نظرهای واقعی نمایش داده می‌شود و امتیاز کل از همین نظرها محاسبه می‌شود.{% endblock %}
 {% block inner %}
 <section class="section">
-  <div class="wrap">
-    {% if reviews %}
-    <div class="quote-grid">
-      {% for r in reviews %}
-      <figure class="quote"><blockquote>{{ r.text }}</blockquote><figcaption>{{ r.name }}{% if r.branch %} · {{ r.branch }}{% endif %}</figcaption></figure>
-      {% endfor %}
+  <div class="wrap reviews-grid">
+    <aside class="rating-card rating-card--side">
+      <p class="eyebrow">امتیاز کل</p>
+      {% if rating.count %}
+        <div class="rating-num">{{ rating.average }}<small>از ۵</small></div>
+        {% include "partials/_stars.html" with filled=rating.stars %}
+        <p class="rating-note">بر اساس {{ rating.count }} نظر</p>
+      {% else %}
+        <div class="rating-num rating-num--empty">—<small>از ۵</small></div>
+        {% include "partials/_stars.html" with filled=0 %}
+        <p class="rating-note">هنوز امتیازی ثبت نشده است.</p>
+      {% endif %}
+      <ul class="bars" aria-label="توزیع امتیازها">
+        {% for row in rating.bars %}<li><span>{{ row.star }}</span><i><b style="width:{{ row.percent }}%"></b></i><em>{{ row.count }}</em></li>{% endfor %}
+      </ul>
+    </aside>
+
+    <div>
+      {% if reviews %}
+      <div class="review-list">
+        {% for r in reviews %}
+        <figure class="review">
+          <div class="review-top"><strong>{{ r.name }}</strong>{% if r.rating %}{% include "partials/_stars.html" with filled=r.rating %}{% endif %}</div>
+          <blockquote>{{ r.text }}</blockquote>
+          {% if r.branch %}<figcaption>{{ r.branch }}</figcaption>{% endif %}
+        </figure>
+        {% endfor %}
+      </div>
+      {% else %}
+        {% include "partials/_empty.html" with icon="chat" title="هنوز نظری منتشر نشده است" text="اولین نظر واقعی را شما ثبت کنید؛ پس از بررسی مدیر در همین صفحه نمایش داده می‌شود." %}
+      {% endif %}
+
+      <form class="card-form" method="post">
+        {% csrf_token %}<div hidden><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <h2>ثبت نظر و امتیاز</h2>
+        <p class="form-banner"><svg class="icon"><use href="#i-shield"/></svg>نظر شما پس از بررسی و تأیید مدیر منتشر می‌شود.</p>
+        <div class="field"><span class="label">امتیاز شما</span>
+          <div class="rate-input" role="radiogroup" aria-label="امتیاز">
+            {% for n in "54321" %}<input type="radio" name="rating" id="rate-{{ n }}" value="{{ n }}" required{% if form.rating.value == n %} checked{% endif %}><label for="rate-{{ n }}" title="{{ n }} از ۵"><svg class="icon"><use href="#i-star"/></svg></label>{% endfor %}
+          </div>
+        </div>
+        <div class="field"><label for="r-name">نام نمایشی</label><input id="r-name" name="name" type="text" autocomplete="nickname" maxlength="120" value="{{ form.name.value|default:'' }}" required></div>
+        <div class="field"><label for="r-branch">شعبه (اختیاری)</label>
+          <select id="r-branch" name="branch"><option value="">انتخاب نشده</option>{% for b in BRANCHES %}<option value="{{ b.id }}"{% if form.branch.value == b.id|stringformat:"s" %} selected{% endif %}>{{ b.name }}</option>{% endfor %}</select></div>
+        <div class="field"><label for="r-text">متن نظر</label><textarea id="r-text" name="text" rows="4" maxlength="2000" required>{{ form.text.value|default:'' }}</textarea></div>
+        <button class="btn btn-dark" type="submit">ارسال نظر</button>
+        {% if form.errors %}<div class="form-banner">{% for field in form %}{% for e in field.errors %}<p>{{ field.label }}: {{ e }}</p>{% endfor %}{% endfor %}</div>{% endif %}
+        {% if sent %}<div class="form-result"><strong>نظر شما ثبت شد و پس از تأیید مدیر نمایش داده می‌شود.</strong></div>{% endif %}
+      </form>
     </div>
-    {% else %}
-    <div class="empty-state"><p>هنوز نظری برای نمایش منتشر نشده است.</p></div>
-    {% endif %}
   </div>
 </section>
 {% endblock %}

@@ -1,0 +1,6 @@
+<div class="empty">
+  <span class="empty-ico"><svg class="icon"><use href="#i-{{ icon|default:'heal' }}"/></svg></span>
+  <h3>{{ title }}</h3>
+  <p>{{ text }}</p>
+  {% if action_url %}<a class="btn btn-ghost" href="{{ action_url }}">{{ action_label }}</a>{% endif %}
+</div>

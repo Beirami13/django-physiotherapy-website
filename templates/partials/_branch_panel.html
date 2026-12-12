@@ -1,28 +1,19 @@
-<article class="branch">
-  <header class="branch-head">
-    <p class="branch-area">کرج · {{ b.area }}</p>
+<article class="branch-card">
+  <div class="branch-map" aria-hidden="true">{% if b.image %}<img src="{{ b.image.url }}" alt="تصویر {{ b.name }}">{% else %}
+    <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice"><path class="bm-road" d="M-10 110 C80 70 160 130 240 90 S360 60 420 80"/><path class="bm-road" d="M60 -10 C90 50 70 100 110 170"/><path class="bm-road" d="M260 -10 C250 40 300 80 290 170"/><path class="bm-block" d="M130 20h70v36h-70z M300 100h60v40h-60z M20 120h60v30h-60z"/></svg>{% endif %}
+    <span class="bm-pin"><svg class="icon"><use href="#i-pin"/></svg></span>
+  </div>
+  <div class="branch-body">
+    <p class="branch-area">محدودهٔ {{ b.area }}</p>
     <h3>{{ b.name }}</h3>
-  </header>
-  <p class="branch-description">{{ b.description }}</p>
-  <ul class="branch-info">
-    {% if b.address %}
-    <li><svg class="icon"><use href="#i-pin"/></svg><span>{{ b.address }}</span></li>
-    {% else %}
-    <li><svg class="icon"><use href="#i-pin"/></svg><span>آدرس دقیق در حال تکمیل است.</span></li>
-    {% endif %}
-    {% if b.phone %}
-    <li><svg class="icon"><use href="#i-phone"/></svg><a href="tel:{{ b.phone }}" dir="ltr">{{ b.phone }}</a></li>
-    {% endif %}
-  </ul>
-  {% if b.hours %}
-  <dl class="hours">
-    {% for day, time in b.hours %}
-    <div><dt>{{ day }}</dt><dd>{{ time }}</dd></div>
-    {% endfor %}
-  </dl>
-  {% endif %}
-  <div class="branch-actions">
-    <a class="btn btn-dark" href="{% url 'branch_detail' b.slug %}">مشاهده جزئیات شعبه</a>
-    <a class="link-strong" href="{% url 'booking' %}?branch={{ b.id }}">درخواست نوبت</a>
+    <ul class="branch-info">
+      <li><svg class="icon"><use href="#i-pin"/></svg><span>{% if b.address %}{{ b.address }}{% else %}آدرس دقیق در حال تکمیل است{% endif %}</span></li>
+      <li><svg class="icon"><use href="#i-clock"/></svg><span>{% if b.hours %}{% for day, time in b.hours %}{{ day }}: {{ time }}{% if not forloop.last %}، {% endif %}{% endfor %}{% elif b.hours_text %}{{ b.hours_text }}{% else %}ساعت کاری پس از تأیید مرکز اعلام می‌شود{% endif %}</span></li>
+      {% if b.phone %}<li><svg class="icon"><use href="#i-phone"/></svg><a href="tel:{{ b.phone }}" dir="ltr">{{ b.phone }}</a></li>{% endif %}
+    </ul>
+    <div class="branch-actions">
+      <a class="btn btn-primary" href="{% url 'branch_detail' b.slug %}">جزئیات شعبه</a>
+      <a class="link-strong" href="{% url 'booking' %}?branch={{ b.id }}">درخواست نوبت</a>
+    </div>
   </div>
 </article>

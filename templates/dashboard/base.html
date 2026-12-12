@@ -1,34 +1,22 @@
-{% load static %}
-<!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}مدیریت مرکز{% endblock %} | سلامت</title>
-  <link rel="stylesheet" href="{% static 'css/main.css' %}">
-  {% block extra_head %}{% endblock %}
-</head>
-<body class="dashboard-body">
-  <div class="dashboard-shell">
-    <aside class="dashboard-sidebar">
-      <a class="dashboard-brand" href="#"><span class="dashboard-brand-mark"><img src="{% static 'img/brand/salamat-logo.png' %}" alt="لوگوی سلامت"></span><span>مدیریت مرکز سلامت</span></a>
-      <nav aria-label="منوی مدیریت">
-        <a class="is-active" href="#">نمای کلی</a>
-        <a href="#">نوبت‌ها</a>
-        <a href="#">شعبه‌ها</a>
-        <a href="#">خدمات و تجهیزات</a>
-        <a href="#">تیم درمان</a>
-        <a href="#">تمرین‌ها و ویدیوها</a>
-        <a href="#">مقالات</a>
-        <a href="#">نظرات</a>
-        <a href="#">پیام‌ها</a>
-        <a href="#">تنظیمات سایت</a>
-      </nav>
-      <a class="dashboard-site-link" href="{% url 'home' %}">مشاهده وب‌سایت ←</a>
-    </aside>
-    <main class="dashboard-main">
-      {% block dashboard_content %}{% endblock %}
-    </main>
-  </div>
-</body>
-</html>
+{% load static %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>{% block title %}پنل مدیریت{% endblock %} | سلامت</title><link rel="icon" href="{% static 'img/favicon.png' %}"><link rel="stylesheet" href="{% static 'css/main.css' %}"><link rel="stylesheet" href="{% static 'css/dashboard.css' %}"></head><body class="dash">{% include 'partials/_sprite.html' %}<div class="dash-shell"><aside class="dash-side" id="dash-side"><a class="dash-brand" href="{% url 'dashboard' %}">{% include 'partials/_logo.html' %}<span><strong>سلامت</strong><small>پنل مدیریت</small></span></a><nav><p class="dash-group">مدیریت</p><a class="{% if request.resolver_match.url_name == 'dashboard' %}is-active{% endif %}" href="{% url 'dashboard' %}">▦ نمای کلی</a><a class="{% if request.resolver_match.url_name == 'dashboard_inbox' %}is-active{% endif %}" href="{% url 'dashboard_inbox' %}">♧ صندوق اعلان <em data-unread data-url="{% url 'dashboard_inbox_count' %}">{{ unread_count }}</em></a>{% if is_developer or 'appointments' in dashboard_modules %}<a class="{% if 'appointment' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'dashboard_appointments' %}">▣ درخواست‌های نوبت</a>{% endif %}
+{% if is_developer or 'branches' in dashboard_modules %}<a href="{% url 'dashboard_cms_list' 'branches' %}">⌂ شعبه‌ها</a>{% endif %}
+{% if is_developer or 'services' in dashboard_modules %}<a href="{% url 'dashboard_cms_list' 'services' %}">✚ خدمات</a>{% endif %}
+{% if is_developer or 'staff' in dashboard_modules %}<a href="{% url 'dashboard_cms_list' 'staff' %}">♙ کارکنان</a>{% endif %}
+{% if is_developer or 'equipment' in dashboard_modules %}<a href="{% url 'dashboard_cms_list' 'equipment' %}">▤ تجهیزات</a>{% endif %}
+{% if is_developer or 'articles' in dashboard_modules %}<a href="{% url 'dashboard_cms_list' 'articles' %}">▧ مقالات</a>{% endif %}
+{% if is_developer or 'exercises' in dashboard_modules %}<a href="{% url 'dashboard_cms_list' 'exercises' %}">◎ تمرین‌ها</a>{% endif %}
+{% if is_developer or 'gallery' in dashboard_modules %}<a href="{% url 'dashboard_cms_list' 'gallery' %}">▣ گالری</a>{% endif %}
+{% if is_developer or 'reviews' in dashboard_modules %}<a href="{% url 'dashboard_cms_list' 'reviews' %}">☆ نظرات</a>{% endif %}
+{% if is_developer or 'patients' in dashboard_modules %}<a href="{% url 'dashboard_cms_list' 'patients' %}">♙ مراجعان</a>{% endif %}
+{% if is_developer or 'patient_notes' in dashboard_modules %}<a href="{% url 'dashboard_cms_list' 'patient_notes' %}">▤ یادداشت پرونده</a>{% endif %}
+{% if is_developer or 'treatment_plans' in dashboard_modules %}<a href="{% url 'dashboard_cms_list' 'treatment_plans' %}">✚ برنامه درمان</a>{% endif %}
+{% if is_developer or 'treatment_sessions' in dashboard_modules %}<a href="{% url 'dashboard_cms_list' 'treatment_sessions' %}">◷ جلسات درمان</a>{% endif %}
+{% if is_developer or 'invoices' in dashboard_modules %}<a href="{% url 'dashboard_cms_list' 'invoices' %}">▧ فاکتورها</a>{% endif %}
+{% if is_developer or 'payments' in dashboard_modules %}<a href="{% url 'dashboard_cms_list' 'payments' %}">✓ پرداخت‌ها</a>{% endif %}
+{% if is_developer or 'expenses' in dashboard_modules %}<a href="{% url 'dashboard_cms_list' 'expenses' %}">− هزینه‌ها</a>{% endif %}
+{% if is_developer or 'schedules' in dashboard_modules %}<a href="{% url 'dashboard_cms_list' 'schedules' %}">▦ برنامه کاری</a>{% endif %}
+{% if is_developer or 'availability' in dashboard_modules %}<a href="{% url 'dashboard_cms_list' 'availability' %}">◷ زمان درمانگران</a>{% endif %}
+{% if is_developer or 'holidays' in dashboard_modules %}<a href="{% url 'dashboard_cms_list' 'holidays' %}">⌁ تعطیلات</a>{% endif %}
+{% if is_developer or 'notifications' in dashboard_modules %}<a href="{% url 'dashboard_cms_list' 'notifications' %}">♧ اعلان‌ها</a>{% endif %}
+{% if is_developer or 'message_templates' in dashboard_modules %}<a href="{% url 'dashboard_cms_list' 'message_templates' %}">✉ قالب پیام‌ها</a>{% endif %}
+{% if is_developer or 'reports' in dashboard_modules %}<a href="{% url 'dashboard_reports' %}">◷ گزارش فعالیت</a>{% endif %}{% if is_developer %}<p class="dash-group">دسترسی‌ها</p><a href="{% url 'dashboard_managers' %}">♙ حساب مدیران</a>{% endif %}</nav><a class="dash-site" href="{% url 'dashboard_password' %}">تغییر رمز عبور</a><a class="dash-site" href="{% url 'home' %}">مشاهده وب‌سایت ↗</a><form method="post" action="{% url 'manager_logout' %}" class="logout-form">{% csrf_token %}<button type="submit">خروج از حساب</button></form></aside><div class="dash-body"><header class="dash-top"><button class="dash-burger" type="button" data-dash-toggle>☰</button><div class="dash-top-title">مدیریت مرکز سلامت</div><span class="dash-user"><span class="dash-avatar">{{ request.user.first_name|default:request.user.username|slice:':1' }}</span><span><strong>{{ request.user.get_full_name|default:request.user.username }}</strong><small>{% if is_developer %}توسعه‌دهنده{% else %}مدیر مرکز{% endif %}</small></span></span></header><main class="dash-main">{% for message in messages %}<div class="notice notice-{{ message.tags }}">{{ message }}</div>{% endfor %}{% block dashboard_content %}{% endblock %}</main></div></div><script src="{% static 'js/dashboard.js' %}" defer></script></body></html>

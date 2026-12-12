@@ -2,15 +2,11 @@
 {% block title %}خدمات فیزیوتراپی{% endblock %}
 {% block crumb %}خدمات{% endblock %}
 {% block page_title %}خدمات درمانی مرکز{% endblock %}
-{% block page_lead %}فهرست خدمات و توضیحات هر خدمت پس از دریافت و تأیید اطلاعات رسمی مرکز منتشر می‌شود.{% endblock %}
+{% block page_lead %}فهرست خدمات، توضیح هر خدمت و شعبه‌های ارائه‌دهنده پس از دریافت اطلاعات رسمی مرکز منتشر می‌شود.{% endblock %}
 {% block inner %}
-<section class="section">
-  <div class="wrap">
-    {% if services %}
-    <ul class="svc-list svc-list--wide">{% for s in services %}{% include "partials/_service_row.html" %}{% endfor %}</ul>
-    {% else %}
-    <div class="empty-state"><p>اطلاعات خدمات درمانی در حال تکمیل است.</p><p>برای دریافت اطلاعات و راهنمایی، با مرکز تماس بگیرید.</p></div>
-    {% endif %}
-  </div>
-</section>
+{% url 'contact' as contact_url %}
+<section class="section"><div class="wrap">
+  {% if services %}<ul class="svc-grid">{% for s in services %}{% include "partials/_service_row.html" %}{% endfor %}</ul>
+  {% else %}{% include "partials/_empty.html" with icon="heal" title="اطلاعات خدمات در حال تکمیل است" text="برای دریافت اطلاعات و راهنمایی دربارهٔ خدمات فعلی با مرکز تماس بگیرید." action_url=contact_url action_label="راه‌های تماس" %}{% endif %}
+</div></section>
 {% endblock %}

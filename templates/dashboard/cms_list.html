@@ -1,0 +1,5 @@
+{% extends 'dashboard/base.html' %}{% block title %}{{ title }}{% endblock %}{% block dashboard_content %}
+<div class="dash-head"><div><h1>مدیریت {{ title }}</h1><p>افزودن، ویرایش و مدیریت اطلاعات ثبت‌شده</p></div>{% if can_add %}<a class="btn btn-primary" href="{% url 'dashboard_cms_add' kind %}">افزودن مورد جدید</a>{% endif %}</div>
+<section class="panel"><div class="table-wrap"><table class="table"><thead><tr><th>عنوان</th><th>اطلاعات</th><th>عملیات</th></tr></thead><tbody>
+{% for obj in objects %}<tr><td>{{ obj }}</td><td>{% firstof obj.updated_at obj.created_at '—' %}</td><td class="row-act">{% if can_change %}<a class="table-link" href="{% url 'dashboard_cms_edit' kind obj.pk %}">ویرایش</a>{% endif %}{% if can_delete %}<form method="post" action="{% url 'dashboard_cms_delete' kind obj.pk %}" onsubmit="return confirm('این مورد حذف شود؟')">{% csrf_token %}<button type="submit">حذف</button></form>{% endif %}</td></tr>{% empty %}<tr><td colspan="3">هنوز موردی ثبت نشده است.</td></tr>{% endfor %}
+</tbody></table></div></section>{% endblock %}

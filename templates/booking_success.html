@@ -1,0 +1,13 @@
+{% extends "inner.html" %}
+{% block title %}ثبت درخواست موفق{% endblock %}
+{% block crumb %}ثبت درخواست{% endblock %}
+{% block page_title %}درخواست شما ثبت شد{% endblock %}
+{% block page_lead %}درخواست شما برای بررسی به مرکز ارسال شد. ثبت درخواست به معنی قطعی‌شدن نوبت نیست.{% endblock %}
+{% block inner %}
+<section class="section"><div class="wrap"><div class="empty-state">
+<h2>کد پیگیری شما</h2><p dir="ltr" style="font-size:1.2rem;font-weight:800">{{ appointment.tracking_code }}</p>
+<p>این کد را نگه دارید و برای پیگیری درخواست به مرکز ارائه کنید.</p>
+<a class="btn btn-ghost" href="{% url 'track' %}">پیگیری نوبت</a>
+<a class="btn btn-primary" href="{% url 'home' %}">بازگشت به صفحه اصلی</a>
+</div></div></section>
+{% endblock %}
