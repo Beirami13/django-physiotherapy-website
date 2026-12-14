@@ -55,12 +55,12 @@ class PublicSiteTests(TestCase):
         self.client.post(reverse('contact'), {'name': 'علی رضایی', 'phone': '09123456789', 'message': 'سلام'})
         self.assertEqual(Notification.objects.count(), 1)
 
-    def test_exercise_with_persian_area_and_youtube(self):
+    def test_exercise_with_persian_area_and_video(self):
         Exercise.objects.create(title='EX1', body_area='کمر', is_published=True,
-                                video_url='https://youtu.be/abc123')
+                                video_file='exercises/videos/a.mp4')
         response = self.client.get(reverse('exercises'))
         self.assertContains(response, 'EX1')
-        self.assertContains(response, 'https://www.youtube.com/embed/abc123')
+        self.assertContains(response, '/media/exercises/videos/a.mp4')
 
 
 class DashboardTests(TestCase):

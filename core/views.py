@@ -2,7 +2,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.shortcuts import redirect
 from .forms import AppointmentRequestForm, ContactForm, ReviewForm
-from .utils import normalize_phone, video_embed_url
+from .utils import normalize_phone
 from .models import Appointment, Branch as BranchModel, ClinicService, StaffMember, Article as ArticleModel, Exercise as ExerciseModel, Review as ReviewModel, GalleryImage, Notification, AppointmentStatusHistory
 from django.http import Http404
 from django.shortcuts import render
@@ -56,7 +56,7 @@ def _category_slug(body_area):
 
 def _categories_with_items():
     live = list(ExerciseModel.objects.filter(is_published=True))
-    exercise_rows = [{'category':_category_slug(x.body_area),'title':x.title,'description':x.instructions,'tips':[x.cautions] if x.cautions else [],'video_url':'' if video_embed_url(x.video_url) else x.video_url,'embed_url':video_embed_url(x.video_url),'approved_by':'تأییدشده برای انتشار','image':x.image} for x in live] or EXERCISES
+    exercise_rows = [{'category':_category_slug(x.body_area),'title':x.title,'description':x.instructions,'tips':[x.cautions] if x.cautions else [],'video_file':x.video_file.url if x.video_file else '','video_thumbnail':x.video_thumbnail,'approved_by':'تأییدشده برای انتشار','image':x.image} for x in live] or EXERCISES
     out = []
     for c in EXERCISE_CATEGORIES:
         items = [e for e in exercise_rows if e["category"] == c["slug"]]

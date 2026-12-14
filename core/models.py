@@ -47,6 +47,7 @@ class Appointment(models.Model):
     start_time = models.TimeField('ساعت نوبت', null=True, blank=True)
     note = models.TextField('توضیح', blank=True)
     status = models.CharField(
+        'وضعیت',
         max_length=20,
         choices=Status.choices,
         default=Status.PENDING
@@ -185,6 +186,7 @@ class Article(models.Model):
     body = models.TextField('متن مقاله')
     cover = models.ImageField('تصویر شاخص', upload_to='articles/', blank=True)
     state = models.CharField(
+        'وضعیت',
         max_length=12,
         choices=State.choices,
         default=State.DRAFT
@@ -446,6 +448,7 @@ class TreatmentPlan(models.Model):
     start_date = models.DateField('تاریخ شروع', null=True, blank=True)
     end_date = models.DateField('تاریخ پایان', null=True, blank=True)
     state = models.CharField(
+        'وضعیت',
         max_length=12,
         choices=State.choices,
         default=State.ACTIVE
@@ -749,6 +752,7 @@ class Invoice(models.Model):
         default=0
     )
     state = models.CharField(
+        'وضعیت',
         max_length=10,
         choices=State.choices,
         default=State.DRAFT
@@ -806,12 +810,13 @@ class Payment(models.Model):
     )
     amount = models.PositiveBigIntegerField('مبلغ (ریال)')
     method = models.CharField(
+        'روش پرداخت',
         max_length=12,
         choices=Method.choices,
         default=Method.CARD
     )
     reference = models.CharField('شماره پیگیری', max_length=100, blank=True)
-    paid_at = models.DateTimeField(auto_now_add=True)
+    paid_at = models.DateTimeField('زمان پرداخت', auto_now_add=True)
     received_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
@@ -894,6 +899,7 @@ class Notification(models.Model):
     title = models.CharField('عنوان', max_length=180)
     body = models.TextField('متن پیام')
     channel = models.CharField(
+        'کانال',
         max_length=12,
         choices=Channel.choices,
         default=Channel.DASHBOARD
@@ -931,6 +937,7 @@ class MessageTemplate(models.Model):
     subject = models.CharField('موضوع', max_length=180, blank=True)
     body = models.TextField('متن قالب')
     channel = models.CharField(
+        'کانال',
         max_length=12,
         choices=Notification.Channel.choices,
         default=Notification.Channel.SMS

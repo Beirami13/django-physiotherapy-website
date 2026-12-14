@@ -37,9 +37,9 @@
     var player = b.closest('[data-player]');
     player.querySelectorAll('[data-ex]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
     var screen = player.querySelector('[data-screen]');
-    var embed = b.getAttribute('data-embed'), video = b.getAttribute('data-video');
+    var embed = b.getAttribute('data-embed'), video = b.getAttribute('data-video'), poster = b.getAttribute('data-poster');
     if (embed) screen.innerHTML = '<iframe src="' + esc(embed) + '" title="' + esc(b.getAttribute('data-title')) + '" allowfullscreen loading="lazy"></iframe>';
-    else if (video) screen.innerHTML = '<video src="' + esc(video) + '" controls preload="metadata"></video>';
+    else if (video) screen.innerHTML = '<video src="' + esc(video) + '"' + (poster ? ' poster="' + esc(poster) + '"' : '') + ' controls preload="metadata"></video>';
     else screen.innerHTML = '<span class="play-btn"><svg class="icon"><use href="#i-play"/></svg></span>';
     player.querySelector('[data-title]').textContent = b.getAttribute('data-title');
     player.querySelector('[data-desc]').textContent = b.getAttribute('data-desc');
